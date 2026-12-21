@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="SEKA — اختيارات عملية للبيت والحياة اليومية بأسعار واضحة وتجربة تسوق سهلة.">
+  <title>SEKA | اختيارات أذكى لحياتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">اختيارات عملية وأسعار واضحة — أهلاً بيك في SEKA</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SEKA الصفحة الرئيسية"><span class="brand-mark">S</span><span>SEKA<small>SMART PICKS. BETTER DAYS.</small></span></a>
+    <nav class="main-nav"><a href="#products">تسوق المنتجات</a><a href="#why">ليه SEKA؟</a><a href="#about">عن المتجر</a></nav>
+    <div class="header-actions"><button class="icon-button" id="searchFocus" aria-label="بحث">⌕</button><button class="cart-button" id="openCart">السلة <span id="cartCount">0</span></button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> اختيارات يومية بعناية</span>
+        <h1>خلّي اختياراتك<br><em>أذكى وأسهل.</em></h1>
+        <p>منتجات عملية للبيت ويومك — من غير دوشة، ومن غير ما تحتار كتير.</p>
+        <div class="hero-actions"><a class="primary-button" href="#products">اكتشف المنتجات <span>←</span></a><a class="text-link" href="#why">اعرف أكتر عن SEKA</a></div>
+        <div class="hero-proof"><span>✦</span> اختيارات بسيطة للحياة اليومية</div>
+      </div>
+      <div class="hero-art" aria-label="تصميم تجريدي لمنتجات مختارة"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card card-back">SEKA<br><b>daily essentials</b></div><div class="art-card card-front"><span class="sun-shape">✳</span><strong>GOOD<br>CHOICES.</strong><small>MADE FOR EVERYDAY</small></div><span class="floating-note note-one">اختار براحتك</span><span class="floating-note note-two">كل يوم أسهل ✦</span></div>
+    </section>
+
+    <section class="benefits" id="why"><div><span>✦</span><b>اختيارات عملية</b><small>منتجات ليها استخدام حقيقي</small></div><div><span>◎</span><b>تجربة سهلة</b><small>تصفح وبحث من غير تعقيد</small></div><div><span>♡</span><b>قيمة مقابل السعر</b><small>نركز على اللي يستاهل</small></div></section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading"><div><span class="eyebrow">تشكيلة SEKA</span><h2>حاجات حلوة، <em>واستخدامها أكتر.</em></h2><p>دي تشكيلة عرض أولية — اختار اللي يعجبك وضيفه للسلة.</p></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="بتدور على إيه؟" aria-label="ابحث عن منتج"></label></div>
+      <div class="filters" id="filters"><button class="filter active" data-filter="all">كل المنتجات</button><button class="filter" data-filter="home">للبيت</button><button class="filter" data-filter="daily">استخدام يومي</button><button class="filter" data-filter="tech">إلكترونيات</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>ملقيناش منتجات مطابقة لبحثك. جرّب كلمة تانية.</p>
+    </section>
+
+    <section class="closing-banner" id="about"><div><span class="eyebrow">أهلاً بيك في SEKA</span><h2>مش لازم كل حاجة تبقى معقدة.</h2><p>هدفنا نسهّل عليك اختيار منتجات مفيدة وعملية، بتجربة واضحة وبسيطة.</p></div><a href="#products" class="light-button">ابدأ التصفح ←</a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>SEKA<small>SMART PICKS. BETTER DAYS.</small></span></a><p>© <span id="year"></span> SEKA. جميع الحقوق محفوظة.</p><small class="demo-note">نسخة تجريبية — المنتجات والأسعار المعروضة استرشادية وليست عروض بيع مؤكدة.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow">اختياراتك</span><h3>سلة التسوق</h3></div><button class="close-button" id="closeCart" aria-label="إغلاق">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="total-line"><span>الإجمالي التقديري</span><strong id="cartTotal">0 ج.م</strong></div><p>الأسعار تجريبية. لا يتم إرسال طلب أو تحصيل أي مبلغ من هذه النسخة.</p><button class="primary-button checkout-button" id="copyOrder">انسخ ملخص السلة</button><span class="copy-feedback" id="copyFeedback" aria-live="polite"></span></div></aside>
+  <script src="app.js"></script>
+</body>
+</html>
