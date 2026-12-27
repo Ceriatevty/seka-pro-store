@@ -20,8 +20,8 @@ All incoming requests
 
 Apply the rule to all requests
 
-https://www.*
-By using the asterisk (*) character to create a pattern that can match many requests e.g. https://*.example.com/files/*
+https://www.*seka-pro-store 
+By using the asterisk (*) character to create a pattern that can match many requests e.g. https://*.seka-pro-store.com/files/*
 
 Then...
 Redirect to target URL. This can be static or dynamic using a wildcard replacement ${1}, ${2}, etc.
