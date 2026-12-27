@@ -1,6 +1,6 @@
 Create new Single Redirect
 This template works without changes, but feel free to modify the URL pattern to redirect traffic from www to non-www versions if required.
-Redirect from WWW to root [Template]
+Redirect from WWW to root [seka-pro-store]
 Give your rule a descriptive name.
 
 
@@ -26,7 +26,7 @@ By using the asterisk (*) character to create a pattern that can match many requ
 Then...
 Redirect to target URL. This can be static or dynamic using a wildcard replacement ${1}, ${2}, etc.
 https://${1}
-e.g. https://example.com/${1}/${2}
+e.g. https://seka-pro-store.com/${1}/${2}
 
 301
 Redirect POST requests?
