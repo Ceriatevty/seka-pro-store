@@ -1,6 +1,6 @@
 // SEKA affiliate catalog — Egypt first, Saudi Arabia next.
 // Noon tracking parameters reused from the partner link previously shared for SEKA.
-// Prices are intentionally live-checked on Noon rather than frozen in this storefront.
+// Price snapshots observed on Noon Egypt on 30 Dec 2026; retailers may change them at any time.
 const products = [
   {
     id: "anker-powerport-iii-20w",
@@ -11,7 +11,7 @@ const products = [
     retailer: "نون مصر",
     rating: "4.5",
     description: "شاحن USB‑C سريع 20W بتصميم صغير. كابل الشحن غير مرفق.",
-    price: "",
+    price: "320.10",
     currency: "EGP",
     imageUrl: "https://f.nooncdn.com/p/pnsku/N52598919A/45/_/1751042862/9638be54-e09a-4007-93fd-19746ae1713b.jpg?width=1200",
     affiliateUrl: "https://www.noon.com/egypt-en/powerport-iii-20w-cube-usb-c-adapter-white/N53355498A/p/?o=f8d6a2e251646fab&utm_source=C1000094L&utm_medium=referral",
@@ -26,7 +26,7 @@ const products = [
     retailer: "نون مصر",
     rating: "4.4",
     description: "ماوس لاسلكي عملي للاستخدام اليومي والعمل.",
-    price: "",
+    price: "119",
     currency: "EGP",
     imageUrl: "https://f.nooncdn.com/p/pzsku/ZD93E260909D3CA427CBEZ/45/_/1780306165/ea0835cd-bf0d-41e0-ae15-b9a7947fe4d8.jpg",
     affiliateUrl: "https://www.noon.com/egypt-en/wireless-computer-mouse-rechargeable-slim-silent-black/N70006744V/p/?utm_source=C1000094L&utm_medium=referral",
@@ -41,7 +41,7 @@ const products = [
     retailer: "نون مصر",
     rating: "4.3",
     description: "سماعة لاسلكية بمكالمات ENC وأربع ميكروفونات ومقاومة IPX5.",
-    price: "",
+    price: "969",
     currency: "EGP",
     imageUrl: "https://cdn-img.oraimo.com/KE/describe/OEB-E104DC/OEB-E104DC_FB___1.jpg",
     affiliateUrl: "https://www.noon.com/egypt-en/freepods-3c-enc-calling-noise-cancellation-powerful-bass-4-mics-long-playtime-true-wireless-earbuds-ipx5-water-resistant-via-app-black/N53419901A/p/?utm_source=C1000094L&utm_medium=referral",
@@ -56,7 +56,7 @@ const products = [
     retailer: "نون مصر",
     rating: "4.6",
     description: "سعة 20000mAh وشحن سريع 20W وثلاثة منافذ.",
-    price: "",
+    price: "1199",
     currency: "EGP",
     imageUrl: "https://down-id.img.susercontent.com/file/id-11134207-7r990-lydcld767zku0f",
     affiliateUrl: "https://www.noon.com/egypt-en/20000-0-mah-ugreen-20000mah-20w-two-way-fast-charging-power-bank-grey/N70133647V/p/?utm_source=C1000094L&utm_medium=referral",
@@ -71,7 +71,7 @@ const products = [
     retailer: "نون مصر",
     rating: "4.6",
     description: "كاميرا داخلية متحركة بدقة 1080p ورؤية ليلية وصوت ثنائي الاتجاه.",
-    price: "",
+    price: "1140",
     currency: "EGP",
     imageUrl: "https://down-vn.img.susercontent.com/file/vn-11134201-7r98o-lx2dan5wdot59b",
     affiliateUrl: "https://www.noon.com/egypt-en/product/N32851984A/p/?o=a97703b1c4fd2ffd&utm_source=C1000094L&utm_medium=referral",
@@ -109,7 +109,7 @@ function renderProducts() {
       <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)}</span><h3>${escapeHTML(p.name)}</h3>
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
-      <div class="product-bottom"><span class="price">تحقق من السعر لدى نون</span></div>
+      <div class="product-bottom"><span class="price">آخر سعر مرصود: ${escapeHTML(p.price)} ج.م</span></div>
       <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">شاهد المنتج على نون <span>↗</span></a>
     </div></article>`;
   }).join("");
