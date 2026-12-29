@@ -1,6 +1,83 @@
 // SEKA affiliate catalog — Egypt first, Saudi Arabia next.
-// Only verified products with an approved HTTPS affiliate URL can go live.
-const products = [];
+// Noon tracking parameters reused from the partner link previously shared for SEKA.
+// Prices are intentionally live-checked on Noon rather than frozen in this storefront.
+const products = [
+  {
+    id: "anker-powerport-iii-20w",
+    name: "شاحن Anker PowerPort III 20W",
+    brand: "Anker",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.5",
+    description: "شاحن USB‑C سريع 20W بتصميم صغير. كابل الشحن غير مرفق.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/powerport-iii-20w-cube-usb-c-adapter-white/N53355498A/p/?o=f8d6a2e251646fab&utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "hp-wireless-mouse-w10",
+    name: "ماوس HP Wireless Mouse W10",
+    brand: "HP",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.4",
+    description: "ماوس لاسلكي عملي للاستخدام اليومي والعمل.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/wireless-computer-mouse-rechargeable-slim-silent-black/N70006744V/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "oraimo-freepods-3c",
+    name: "سماعة Oraimo FreePods 3C",
+    brand: "Oraimo",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.3",
+    description: "سماعة لاسلكية بمكالمات ENC وأربع ميكروفونات ومقاومة IPX5.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/freepods-3c-enc-calling-noise-cancellation-powerful-bass-4-mics-long-playtime-true-wireless-earbuds-ipx5-water-resistant-via-app-black/N53419901A/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "ugreen-20000mah-powerbank",
+    name: "باور بانك UGREEN 20000mAh 20W",
+    brand: "UGREEN",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.6",
+    description: "سعة 20000mAh وشحن سريع 20W وثلاثة منافذ.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/20000-0-mah-ugreen-20000mah-20w-two-way-fast-charging-power-bank-grey/N70133647V/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "tplink-tapo-c200",
+    name: "كاميرا مراقبة TP-Link Tapo C200",
+    brand: "TP-Link",
+    category: "home",
+    categoryName: "البيت والأمان",
+    retailer: "نون مصر",
+    rating: "4.6",
+    description: "كاميرا داخلية متحركة بدقة 1080p ورؤية ليلية وصوت ثنائي الاتجاه.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/product/N32851984A/p/?o=a97703b1c4fd2ffd&utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  }
+];
 let activeFilter = "all";
 let query = "";
 const grid = document.getElementById("productGrid");
@@ -16,7 +93,6 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 })[char]);
 
 function renderProducts() {
-  // Never expose draft items or products without a verified affiliate destination.
   const liveProducts = products.filter(p => p.status === "active" && safeUrl(p.affiliateUrl));
   const shown = liveProducts.filter(p =>
     (activeFilter === "all" || p.category === activeFilter) &&
@@ -33,19 +109,13 @@ function renderProducts() {
       <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)}</span><h3>${escapeHTML(p.name)}</h3>
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
-      <div class="product-bottom"><span class="price">${Number.isFinite(Number(p.price)) && p.price !== "" ? money(Number(p.price), p.currency || "EGP") : "تحقق من السعر"}</span></div>
-      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">اشترِ من المتجر الأصلي <span>↗</span></a>
+      <div class="product-bottom"><span class="price">تحقق من السعر لدى نون</span></div>
+      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">شاهد المنتج على نون <span>↗</span></a>
     </div></article>`;
   }).join("");
 
-  if (shown.length) {
-    emptyState.hidden = true;
-  } else {
-    emptyState.hidden = false;
-    emptyState.textContent = liveProducts.length
-      ? "ملقيناش منتجات مطابقة لبحثك. جرّب كلمة تانية أو اختار قسم مختلف."
-      : "بنراجع أول مجموعة من المنتجات وروابط العمولة والصور قبل نشرها. قريبًا هتلاقي هنا اختيارات SEKA الموثوقة — من غير روابط شراء غير مؤكدة.";
-  }
+  emptyState.hidden = shown.length > 0;
+  if (!shown.length) emptyState.textContent = "ملقيناش منتجات مطابقة لبحثك. جرّب كلمة تانية أو اختار قسم مختلف.";
 }
 
 document.getElementById("filters").addEventListener("click", e => {
