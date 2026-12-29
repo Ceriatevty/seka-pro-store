@@ -1,24 +1,6 @@
 // SEKA affiliate catalog — Egypt first, Saudi Arabia next.
 // Add only verified products and approved affiliate URLs before publishing a product.
-const products = [
-  {
-    id: "anker-pd20",
-    name: "شاحن Anker PowerPort III USB-C PD",
-    category: "tech",
-    categoryName: "إلكترونيات وموبايلات",
-    brand: "Anker",
-    price: 320.10,
-    currency: "EGP",
-    rating: "4.5/5",
-    reviews: "نحو 5 آلاف تقييم",
-    retailer: "نون مصر",
-    image: "",
-    affiliateUrl: "",
-    originalUrl: "https://www.noon.com/ar-eg/N53355498A/p/",
-    description: "شاحن USB-C بقدرة 20 وات. تحقق من توافقه مع جهازك ومن تفاصيل البائع والضمان قبل الشراء.",
-    status: "pending"
-  }
-];
+const products = [];
 let activeFilter = "all";
 let query = "";
 const grid = document.getElementById("productGrid");
