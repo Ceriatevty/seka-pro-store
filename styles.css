@@ -13,3 +13,16 @@
 .catalog-note{margin-top:22px;text-align:center;color:#89928a;font-size:10px;line-height:1.8}
 .demo-note{line-height:1.9}
 @media(max-width:620px){.outbound-button{font-size:10px;padding:10px}.product-description{font-size:10px}}
+
+/* Verified affiliate product cards */
+.product-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px #173c2a0a;transition:transform .2s ease,box-shadow .2s ease}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #173c2a16}
+.product-image,.product-visual{display:flex;width:100%;aspect-ratio:1/1;object-fit:contain;background:#f5f6f0}
+.product-photo-placeholder{align-items:center;justify-content:center}
+.product-photo-placeholder .symbol{font-size:56px}
+.product-info{padding:14px}
+.product-category{font-size:10px;color:#91a85e;font-weight:800}
+.product-info h3{font-size:14px;line-height:1.65;margin:6px 0;color:var(--green);min-height:46px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-size:14px;font-weight:900;color:var(--green)}
+@media(max-width:760px){.product-info{padding:10px}.product-info h3{font-size:12px;min-height:42px}.price{font-size:12px}}
