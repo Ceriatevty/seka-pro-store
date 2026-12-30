@@ -26,3 +26,26 @@
 .product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .price{font-size:14px;font-weight:900;color:var(--green)}
 @media(max-width:760px){.product-info{padding:10px}.product-info h3{font-size:12px;min-height:42px}.price{font-size:12px}}
+
+
+/* SEKA DIGITAL launch */
+.digital-section{max-width:1160px;margin:0 auto;padding:62px 20px 55px;background:#fbfcf8}
+.digital-section .section-heading{margin-bottom:24px}
+.digital-mark{font:800 10px Arial,sans-serif;letter-spacing:1.5px;color:#8a9c61;border:1px solid #dfe7d1;padding:10px 13px;border-radius:30px}
+.digital-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.digital-card{background:#fff;border:1px solid #e6eadf;border-radius:13px;overflow:hidden;box-shadow:0 8px 25px #173c2a0a}
+.digital-art{height:205px;position:relative;overflow:hidden;padding:18px 20px;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.digital-art span{font:800 10px Arial,sans-serif;opacity:.8;letter-spacing:2px}
+.digital-art b{font:900 25px/1.08 Arial,sans-serif;letter-spacing:-.5px}
+.digital-art i{position:absolute;font-style:normal;font:900 112px Georgia;opacity:.15;right:65%;bottom:-20px}
+.money-art{background:linear-gradient(135deg,#123b32,#47765b)}
+.profit-art{background:linear-gradient(135deg,#283d31,#9aa967)}
+.cv-art{background:linear-gradient(135deg,#253a52,#728da0)}
+.digital-info{padding:17px}
+.digital-tag{font-size:10px;font-weight:800;color:#91a85e}
+.digital-info h3{margin:7px 0;color:#123b32;font-size:17px}
+.digital-info p{font-size:11px;line-height:1.9;color:#748078;min-height:62px}
+.digital-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0e8;padding-top:12px;color:#123b32;font-size:11px;font-weight:900}
+.digital-link b{font-size:17px;color:#91a85e}
+.digital-footnote{font-size:10px;color:#849087;line-height:1.8;margin:17px 0 0}
+@media(max-width:760px){.digital-section{padding:45px 16px}.digital-grid{grid-template-columns:1fr}.digital-art{height:170px}.digital-info p{min-height:0}.digital-mark{display:none}}
