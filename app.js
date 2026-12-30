@@ -513,8 +513,12 @@ function renderProducts() {
   );
   shown.sort((a, b) => {
     if (sortMode === "price-asc" || sortMode === "price-desc") {
-      const pa = Number(a.price) || Number.POSITIVE_INFINITY;
-      const pb = Number(b.price) || Number.POSITIVE_INFINITY;
+      const pa = Number.parseFloat(a.price);
+      const pb = Number.parseFloat(b.price);
+      const aHasPrice = Number.isFinite(pa);
+      const bHasPrice = Number.isFinite(pb);
+      if (aHasPrice !== bHasPrice) return aHasPrice ? -1 : 1;
+      if (!aHasPrice) return 0;
       return sortMode === "price-asc" ? pa - pb : pb - pa;
     }
     if (sortMode === "rating") return (Number(b.rating) || 0) - (Number(a.rating) || 0);
