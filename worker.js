@@ -81,12 +81,34 @@ export default {
     return reply({ok:true,id,message:"استلمنا منتجك. سيظهر بعد المراجعة والاتفاق على نسبة العمولة وشروط البيع."},201);
    }catch(e){return reply({error:"تعذر إرسال المنتج الآن. حاول مرة أخرى."},500);}
   }
+
+  if(url.pathname==="/api/marketplace/leads" && req.method==="POST"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    const body=await req.json().catch(()=>({})), listingId=clean(body.listingId,80), name=clean(body.name,100), phone=clean(body.phone,30), message=clean(body.message,500);
+    if(!listingId||!name||!/^[-+0-9() ]{8,30}$/.test(phone)) return reply({error:"اكتب الاسم ورقم هاتف صحيح."},400);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+    const exists=await env.DB.prepare("SELECT id FROM marketplace_listings WHERE id=? AND status='approved'").bind(listingId).first();
+    if(!exists) return reply({error:"المنتج غير متاح حاليًا."},404);
+    const id=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO marketplace_leads (id,listing_id,customer_name,customer_phone,message) VALUES (?,?,?,?,?)").bind(id,listingId,name,phone,message).run();
+    return reply({ok:true,message:"وصل طلبك. فريق SEKA هيراجع الطلب ويتابع التواصل."},201);
+   }catch(e){return reply({error:"تعذر إرسال طلب التواصل."},500);}
+  }
   if(url.pathname==="/api/admin/marketplace/listings" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_listings (id TEXT PRIMARY KEY, seller_type TEXT NOT NULL, seller_name TEXT NOT NULL, seller_phone TEXT NOT NULL, city TEXT NOT NULL, product_name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, image_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', commission_rate REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')), reviewed_at TEXT)").run();
    const rows=await env.DB.prepare("SELECT * FROM marketplace_listings ORDER BY created_at DESC LIMIT 200").all();
    return reply({listings:rows.results||[]});
+  }
+
+  if(url.pathname==="/api/admin/marketplace/leads" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+   const rows=await env.DB.prepare("SELECT l.*,p.product_name,p.seller_name,p.seller_phone FROM marketplace_leads l JOIN marketplace_listings p ON p.id=l.listing_id ORDER BY l.created_at DESC LIMIT 200").all();
+   return reply({leads:rows.results||[]});
   }
   if(url.pathname==="/api/admin/marketplace/review" && req.method==="POST"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
