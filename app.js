@@ -107,6 +107,100 @@ const products = [
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-ar/aluminium-foldable-stand-notebook-support-laptop-base-macbook-pro-holder-adjustable-bracket-grey/N44646334A/p/?utm_source=C1000094L&utm_medium=referral",
     status: "active"
+  },
+  {
+    id: "huawei-band-10",
+    name: "ساعة HUAWEI Band 10 الذكية",
+    brand: "HUAWEI",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.7",
+    description: "شاشة AMOLED، متابعة النوم، أكثر من 100 وضع رياضي وبطارية تدوم حتى أسبوعين حسب الاستخدام.",
+    price: "1749",
+    currency: "EGP",
+    imageUrl: "https://cdn.mafrservices.com/pim-content/EGY/media/product/670066/1769424000/670066_main.jpg",
+    affiliateUrl: "https://www.noon.com/egypt-ar/band-10-smartwatch-compatible-with-ios-android-emotional-wellbeing-assistant-fast-charging-and-robust-battery-life-comfortable-wearing-pro-level-sleep-analysis-durable-polymer-case-pink/N70151075V/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "noon-360-makeup-organizer",
+    name: "منظم مكياج دوّار 360 درجة",
+    brand: "Generic",
+    category: "beauty",
+    categoryName: "جمال وعناية",
+    retailer: "نون مصر",
+    rating: "4.0",
+    description: "منظم أكريليك شفاف متعدد الطبقات لترتيب مستحضرات التجميل والعناية.",
+    price: "252.48",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-en/360-rotating-makeup-organizer-adjustable-cosmetic-storage-display-case-large-capacity-cosmetic-shelf-acrylic-clear/N52425126A/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "jumia-fresh-egk17000",
+    name: "غلاية فريش زجاج 1.7 لتر EGK-17000",
+    brand: "Fresh",
+    category: "home",
+    categoryName: "البيت والمطبخ",
+    retailer: "جوميا مصر",
+    rating: "4.2",
+    description: "غلاية 2200 وات بسعة 1.7 لتر، فصل تلقائي وضمان سنة من المتجر.",
+    price: "739",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/44/7023031/1.jpg",
+    affiliateUrl: "https://www.jumia.com.eg/fresh-egk-17000-electric-glass-kettle-1.7-liter-transparent-and-black-2200watt-130320744.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-activ-sneaker",
+    name: "حذاء Activ أبيض للاستخدام اليومي",
+    brand: "Activ",
+    category: "fashion",
+    categoryName: "ملابس وإكسسوارات",
+    retailer: "جوميا مصر",
+    rating: "4.3",
+    description: "سنيكرز أبيض بتصميم بسيط ومقاسات متعددة؛ راجع جدول المقاسات وتوفرها قبل الشراء.",
+    price: "799",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/59/2619431/1.jpg",
+    affiliateUrl: "https://www.jumia.com.eg/activ-white-perforated-lace-up-unisext-sneaker-134916295.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-maybelline-falsies",
+    name: "ماسكارا Maybelline Falsies Lash Lift",
+    brand: "Maybelline",
+    category: "beauty",
+    categoryName: "جمال وعناية",
+    retailer: "جوميا مصر",
+    rating: "4.4",
+    description: "ماسكارا قابلة للغسل لإطلالة رموش أطول وأكثر كثافة؛ من المتجر الرسمي على جوميا.",
+    price: "469",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/88/994032/1.jpg",
+    affiliateUrl: "https://www.jumia.com.eg/maybelline-falsies-lash-lift-washable-mascara-dramatic-length-and-volume-23049988.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "amazon-soundcore-r60i-nc",
+    name: "سماعة Soundcore R60i NC بعزل ضوضاء",
+    brand: "Soundcore",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "Amazon مصر",
+    rating: "3.9",
+    description: "سماعة لاسلكية بعزل ضوضاء تكيفي ووقت تشغيل يصل إلى 50 ساعة حسب الشركة.",
+    price: "",
+    currency: "EGP",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0656/6638/4032/files/D1202G11_D1202G21_D1202G51_D1202G31_Listing_Image_others_TD01_V1_74f798f3-88f9-43bd-8de9-9271a08fa824.png?v=1764670847",
+    affiliateUrl: "https://www.amazon.eg/dp/B0GNSJBNQM",
+    linkType: "direct",
+    status: "active"
   }
 ];
 let activeFilter = "all";
@@ -140,8 +234,8 @@ function renderProducts() {
       <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)}</span><h3>${escapeHTML(p.name)}</h3>
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
-      <div class="product-bottom"><span class="price">آخر سعر مرصود: ${escapeHTML(p.price)} ج.م</span></div>
-      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">شاهد المنتج على نون <span>↗</span></a>
+      <div class="product-bottom"><span class="price">${p.price ? `آخر سعر مرصود: ${escapeHTML(p.price)} ج.م` : "السعر والتوفر لدى المتجر"}</span></div>
+      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="${p.linkType === "direct" ? "noopener" : "sponsored nofollow noopener"}">شاهد المنتج على ${escapeHTML(p.retailer || "المتجر الأصلي")} <span>↗</span></a>
     </div></article>`;
   }).join("");
 
