@@ -370,7 +370,7 @@ const products = [
     description: "لعبة كرة مطاطية مع حبل للعب التفاعلي والجلب؛ افحص اللعبة دوريًا واستبدلها إذا تلفت.",
     price: "110",
     currency: "EGP",
-    imageUrl: "https://images.petsegypt.com/products/8660/web-image-product-product-13320-image_1920-w600.webp",
+    imageUrl: "https://images.petsegypt.com/products/8660/web-image-product-image-4511-image_1920-w600.webp",
     affiliateUrl: "https://petsegypt.com/product/hard-rubber-dog-toy-ball-with-rope-32-cm-durable-bouncy-ball-for-dogs-chew-fetch-training-toy-for-dogs-6cm-1-pc-color-red-8660",
     linkType: "direct",
     status: "active"
@@ -425,7 +425,7 @@ function renderProducts() {
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
       <div class="product-bottom"><span class="price">${p.price ? `آخر سعر مرصود: ${escapeHTML(p.price)} ج.م` : "السعر والتوفر لدى المتجر"}</span></div>
-      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="${p.linkType === "direct" ? "noopener" : "sponsored nofollow noopener"}">شاهد المنتج على ${escapeHTML(p.retailer || "المتجر الأصلي")} <span>↗</span></a>
+      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="${p.linkType === "direct" ? "noopener" : "sponsored nofollow noopener"}">اشتري من ${escapeHTML(p.retailer || "المتجر الأصلي")} <span>↗</span></a>
     </div></article>`;
   }).join("");
 
