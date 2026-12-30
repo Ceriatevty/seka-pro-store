@@ -391,6 +391,103 @@ const products = [
     linkType: "direct",
     status: "active"
   }
+  ,
+  {
+    id: "jumia-hoho-kettle-15l",
+    name: "غلاية HOHO ستانلس ستيل 1.5 لتر",
+    brand: "Hoho",
+    category: "home",
+    categoryName: "البيت والمطبخ",
+    retailer: "جوميا مصر",
+    rating: "4.1",
+    description: "غلاية 1500 وات بسعة 1.5 لتر مع فصل تلقائي وحماية من الغليان الجاف؛ من المتجر الرسمي على جوميا.",
+    price: "249",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/19/055141/1.jpg?8182=",
+    affiliateUrl: "https://www.jumia.com.eg/hoho-stainless-steel-electric-kettle-1.5l-silver-14155091.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-maxplast-sports-bottle",
+    name: "زجاجة مياه Max Plast رياضية 650 مل",
+    brand: "Max Plast",
+    category: "sports",
+    categoryName: "رياضة ولياقة",
+    retailer: "جوميا مصر",
+    rating: "4.0",
+    description: "زجاجة مياه محمولة للاستخدام اليومي والجيم والسفر؛ راجع اللون والتوفر لدى البائع.",
+    price: "47.99",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/50/8302431/2.jpg?3910=",
+    affiliateUrl: "https://www.jumia.com.eg/max-plast-carbon-water-bottle-650ml-bpa-free-sports-water-bottle-leakproof-portable-drinking-bottle-for-gym-travel-daily-use-134203805.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-doodzy-cat-litter-10l",
+    name: "رمل قطط Doodzy متكتل برائحة بودرة الأطفال 10 لتر",
+    brand: "Doodzy",
+    category: "pets",
+    categoryName: "مستلزمات الكلاب والقطط",
+    retailer: "جوميا مصر",
+    rating: "4.8",
+    description: "رمل بنتونيت متكتل 10 لتر؛ راجع نوع الرائحة ومدى ملاءمتها لقطتك قبل الشراء.",
+    price: "159",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/02/1929431/1.jpg?5527=",
+    affiliateUrl: "https://www.jumia.com.eg/doodzy-cat-food-cat-litter-baby-powder-smell-economic-10-liter-134929120.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-guardian-cat-food-1kg",
+    name: "طعام قطط Guardian جاف 1 كجم",
+    brand: "Guardian",
+    category: "pets",
+    categoryName: "مستلزمات الكلاب والقطط",
+    retailer: "جوميا مصر",
+    rating: "5.0",
+    description: "تركيبة بالدجاج مخصصة للقطط البالغة؛ اقرأ المكونات واحتياجات قطتك الغذائية قبل الاختيار.",
+    price: "180",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/40/4900531/1.jpg?2208=",
+    affiliateUrl: "https://www.jumia.com.eg/guardian-cats-dry-food-for-adults-1kg-135009404.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-white-pet-wipes-54",
+    name: "مناديل White لتنظيف الحيوانات الأليفة 54 منديل",
+    brand: "White",
+    category: "pets",
+    categoryName: "مستلزمات الكلاب والقطط",
+    retailer: "جوميا مصر",
+    rating: "4.6",
+    description: "مناديل تنظيف للحيوانات الأليفة من متجر جوميا الرسمي؛ راقب المكونات إذا كان الحيوان لديه حساسية جلدية.",
+    price: "83",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/36/840273/1.jpg?1497=",
+    affiliateUrl: "https://www.jumia.com.eg/white-pets-wipes-54-wipes-37204863.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-innovation-car-holder",
+    name: "حامل موبايل للسيارة Innovation CZ-3462",
+    brand: "Innovation",
+    category: "auto",
+    categoryName: "إكسسوارات السيارات",
+    retailer: "جوميا مصر",
+    rating: "4.0",
+    description: "حامل بقاعدة شفط وذراع قابل للتعديل ودوران 360 درجة؛ ثبّته في موضع لا يحجب الرؤية أو يؤثر على القيادة.",
+    price: "225",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/94/9254531/1.jpg?0602=",
+    affiliateUrl: "https://www.jumia.com.eg/innovation-cz-3462-car-phone-holder-with-strong-suction-cup-adjustable-arm-360-rotation-secure-anti-slip-grip-black-135452949.html",
+    linkType: "direct",
+    status: "active"
+  }
 
 ];
 let activeFilter = "all";
@@ -421,7 +518,7 @@ function renderProducts() {
       : `<div class="product-visual product-photo-placeholder"><span class="symbol">${categoryIcons[p.category] || "✦"}</span><small>${escapeHTML(p.brand || "SEKA PICK")}</small></div>`;
     return `<article class="product-card">
       ${image}
-      <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)}</span><h3>${escapeHTML(p.name)}</h3>
+      <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)} · ${p.linkType === "direct" ? "رابط مباشر" : "رابط عمولة"}</span><h3>${escapeHTML(p.name)}</h3>
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
       <div class="product-bottom"><span class="price">${p.price ? `آخر سعر مرصود: ${escapeHTML(p.price)} ج.م` : "السعر والتوفر لدى المتجر"}</span></div>
