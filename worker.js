@@ -54,6 +54,49 @@ export default {
    if(!result.meta?.changes) return reply({error:"الطلب غير موجود أو تمت مراجعته."},409);
    return reply({ok:true});
   }
+
+  if(url.pathname==="/api/marketplace/listings" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_listings (id TEXT PRIMARY KEY, seller_type TEXT NOT NULL, seller_name TEXT NOT NULL, seller_phone TEXT NOT NULL, city TEXT NOT NULL, product_name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, image_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', commission_rate REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')), reviewed_at TEXT)").run();
+    const rows=await env.DB.prepare("SELECT id,seller_type,seller_name,city,product_name,category,description,price,image_url,created_at FROM marketplace_listings WHERE status='approved' ORDER BY created_at DESC LIMIT 100").all();
+    return reply({listings:rows.results||[]});
+   }catch(e){return reply({error:"تعذر تحميل منتجات Marketplace."},500);}
+  }
+  if(url.pathname==="/api/marketplace/listings" && req.method==="POST"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    const body=await req.json().catch(()=>({}));
+    const sellerType=clean(body.sellerType,20), sellerName=clean(body.sellerName,100), phone=clean(body.phone,30), city=clean(body.city,80);
+    const productName=clean(body.productName,120), category=clean(body.category,40), description=clean(body.description,1200), imageUrl=clean(body.imageUrl,1000);
+    const price=Number(body.price);
+    let image;
+    try{image=new URL(imageUrl);}catch{image=null;}
+    if(!["individual","merchant","company"].includes(sellerType)||!sellerName||!/^[-+0-9() ]{8,30}$/.test(phone)||!city||!productName||!category||description.length<20||!Number.isFinite(price)||price<=0||price>100000000||!image||image.protocol!=="https:"||body.agree!==true){
+     return reply({error:"راجع البيانات، ورابط الصورة https، والموافقة على شروط العرض."},400);
+    }
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_listings (id TEXT PRIMARY KEY, seller_type TEXT NOT NULL, seller_name TEXT NOT NULL, seller_phone TEXT NOT NULL, city TEXT NOT NULL, product_name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, image_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', commission_rate REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')), reviewed_at TEXT)").run();
+    const id=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO marketplace_listings (id,seller_type,seller_name,seller_phone,city,product_name,category,description,price,image_url,status) VALUES (?,?,?,?,?,?,?,?,?,?,'pending')").bind(id,sellerType,sellerName,phone,city,productName,category,description,price,imageUrl).run();
+    return reply({ok:true,id,message:"استلمنا منتجك. سيظهر بعد المراجعة والاتفاق على نسبة العمولة وشروط البيع."},201);
+   }catch(e){return reply({error:"تعذر إرسال المنتج الآن. حاول مرة أخرى."},500);}
+  }
+  if(url.pathname==="/api/admin/marketplace/listings" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_listings (id TEXT PRIMARY KEY, seller_type TEXT NOT NULL, seller_name TEXT NOT NULL, seller_phone TEXT NOT NULL, city TEXT NOT NULL, product_name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, image_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', commission_rate REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')), reviewed_at TEXT)").run();
+   const rows=await env.DB.prepare("SELECT * FROM marketplace_listings ORDER BY created_at DESC LIMIT 200").all();
+   return reply({listings:rows.results||[]});
+  }
+  if(url.pathname==="/api/admin/marketplace/review" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const body=await req.json().catch(()=>({})), id=clean(body.id,80), status=body.status, rate=Number(body.commissionRate);
+   if(!id||!["approved","rejected"].includes(status)||(status==="approved"&&(!Number.isFinite(rate)||rate<=0||rate>50))) return reply({error:"للنشر، حدد نسبة عمولة متفقًا عليها بين 0 و50%."},400);
+   const result=await env.DB.prepare("UPDATE marketplace_listings SET status=?, commission_rate=?, reviewed_at=datetime('now') WHERE id=? AND status='pending'").bind(status,status==="approved"?rate:null,id).run();
+   if(!result.meta?.changes) return reply({error:"الطلب غير موجود أو تمت مراجعته."},409);
+   return reply({ok:true});
+  }
   if(url.pathname.startsWith("/api/")) return reply({error:"غير موجود."},404);
   return env.ASSETS.fetch(req);
  }
