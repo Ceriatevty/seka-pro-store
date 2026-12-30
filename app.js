@@ -77,6 +77,37 @@ const products = [
     affiliateUrl: "https://www.noon.com/egypt-en/product/N32851984A/p/?o=a97703b1c4fd2ffd&utm_source=C1000094L&utm_medium=referral",
     status: "active"
   }
+  ,
+  {
+    id: "soundcore-r50i-earbuds",
+    name: "سماعة Soundcore R50i اللاسلكية",
+    brand: "Soundcore",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "4.2",
+    description: "سماعة بلوتوث بصوت جهير قوي ووقت تشغيل يصل إلى 30 ساعة ومقاومة IPX5.",
+    price: "869",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-ar/r50i-true-wireless-earbuds-with-extra-bass-powerful-music-experience-with-10mm-driver-black/N53409767A/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  },
+  {
+    id: "foldable-aluminium-laptop-stand",
+    name: "حامل لابتوب ألومنيوم قابل للطي",
+    brand: "Generic",
+    category: "tech",
+    categoryName: "إلكترونيات",
+    retailer: "نون مصر",
+    rating: "3.9",
+    description: "حامل قابل للطي بزاوية ضبط متعددة لرفع اللابتوب وتحسين وضعية الاستخدام.",
+    price: "202.10",
+    currency: "EGP",
+    imageUrl: "",
+    affiliateUrl: "https://www.noon.com/egypt-ar/aluminium-foldable-stand-notebook-support-laptop-base-macbook-pro-holder-adjustable-bracket-grey/N44646334A/p/?utm_source=C1000094L&utm_medium=referral",
+    status: "active"
+  }
 ];
 let activeFilter = "all";
 let query = "";
