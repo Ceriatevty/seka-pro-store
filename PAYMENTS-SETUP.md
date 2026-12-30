@@ -1,30 +1,36 @@
-# SEKA Digital Commerce — Payment & Delivery Setup
+# SEKA Digital — Manual e& money workflow
 
-## Current release state
-- Premium product cards are published as pre-launch only.
-- No payment button is active and no customer payment is accepted yet.
-- Do not publish downloadable paid workbooks in the public static assets directory.
+## What is in this release
+- A Worker API for wallet information, order submission, private receipt storage, and admin review.
+- A D1 migration at `migrations/0001_orders.sql`.
+- Customer checkout page: `/digital/checkout.html`.
+- Admin review page: `/digital/admin-orders.html`.
 
-## Recommended Egypt-first provider: Paymob
-Paymob's current developer documentation offers Payment Links (no-code), Hosted Checkout, and an API flow. For automated digital fulfillment, use server-side Hosted Checkout / Create Intention and verify the final transaction with the Paymob server callback. Never trust a browser redirect as proof of payment.
+## Important: not live until Cloudflare resources are connected
+The Worker deliberately returns a service-unavailable response until both bindings exist. Do not advertise paid checkout yet.
 
-Official docs:
-- https://developers.paymob.com/paymob-docs/getting-started/overview
-- https://developers.paymob.com/paymob-docs/developers/webhook-callbacks-and-hmac
-- https://developers.paymob.com/paymob-docs/developers/quicklink-apis/create-quicklink
+1. In Cloudflare Workers & Pages, open the `seka-pro-store` Worker and create a D1 database named `seka-orders`.
+2. Run the SQL in `migrations/0001_orders.sql` in that database's console.
+3. Create a private R2 bucket named `seka-private-digital`. Keep public access disabled.
+4. Add these bindings to the Worker:
+   - D1: variable name `DB`, database `seka-orders`.
+   - R2: variable name `PRIVATE_FILES`, bucket `seka-private-digital`.
+5. Add Worker secrets:
+   - `SEKA_WALLET_NUMBER`: the e& money wallet number (never put it in GitHub).
+   - `SEKA_ADMIN_TOKEN`: a long random admin-only password. Do not share it.
+6. Deploy the Worker after bindings and secrets are saved.
 
-## Required account-side setup before enabling live checkout
-1. Open a Paymob Egypt merchant account and complete business verification.
-2. Obtain test and live API credentials, public key, integration ID(s), and webhook HMAC configuration from the dashboard.
-3. Create a private Cloudflare R2 bucket for paid digital files. Do not expose the bucket publicly.
-4. Add Worker secrets (never commit them to Git): PAYMOB_SECRET_KEY, PAYMOB_PUBLIC_KEY, PAYMOB_INTEGRATION_ID, PAYMOB_HMAC_SECRET.
-5. Add a private R2 binding and an order store (KV or D1) to the Worker.
-6. Test successful, failed, cancelled, duplicate-webhook, and expired-order cases in Paymob sandbox.
-7. Only after the server verifies a paid transaction, issue a short-lived download URL or one-time token. Never deliver a file from the success redirect alone.
+## Customer flow
+The customer chooses one of the three listed kits, transfers the displayed amount to the wallet, and submits their name, phone, transfer reference, and receipt. The order is saved as `pending`. Uploading a receipt is not proof of payment.
 
-## Product release checklist
-- Final proofread and version every workbook/PDF.
-- Add a license / personal-use terms page.
-- Add support and refund policy for digital products.
-- Test mobile download and print-to-PDF on Android and desktop.
-- Enable live mode only after Paymob approval and full end-to-end test.
+## Admin review
+Open `/digital/admin-orders.html`, enter the `SEKA_ADMIN_TOKEN`, inspect the receipt and independently verify the incoming transfer in the e& money app. Only then mark the order paid. Reject invalid or unmatched transfers.
+
+## Delivery is not enabled yet
+This release does not expose paid product files and does not automatically deliver anything after approval. Before selling, upload the final paid files to the private R2 bucket and implement a paid-order-only, expiring download endpoint. Never put paid files in the public static directory or public GitHub repository.
+
+## Security notes
+- Receipts are stored in private R2 and served only through an authenticated admin endpoint.
+- Maximum receipt size is 4 MB; accepted types are JPG, PNG, WEBP, and PDF.
+- Admin endpoints require a bearer token.
+- Add Cloudflare rate limiting/WAF rules before public promotion. Restrict CORS to the production origin if a separate origin is introduced.
