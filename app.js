@@ -539,7 +539,22 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 })[char]);
 
 function renderProducts() {
-  const liveProducts = products.filter(p => p.status === "active" && safeUrl(p.affiliateUrl));
+  // Affiliate-only storefront: publish products only when the outbound URL is a
+  // Noon Egypt partner link carrying SEKA's known tracking source. Direct retailer
+  // URLs stay out of the public catalog until a verified affiliate URL is supplied.
+  const liveProducts = products.filter(p => {
+    if (p.status !== "active") return false;
+    const href = safeUrl(p.affiliateUrl);
+    if (!href) return false;
+    try {
+      const url = new URL(href);
+      return url.hostname === "www.noon.com" &&
+        url.pathname.startsWith("/egypt-") &&
+        url.searchParams.get("utm_source") === "C1000094L";
+    } catch {
+      return false;
+    }
+  });
   const shown = liveProducts.filter(p =>
     (activeFilter === "all" || p.category === activeFilter) &&
     [p.name, p.categoryName, p.brand, p.retailer].join(" ").toLowerCase().includes(query.toLowerCase())
