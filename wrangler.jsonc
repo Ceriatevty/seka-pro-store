@@ -8,5 +8,12 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "seka-orders",
+      "database_id": "621b525d-a530-4797-bf42-76d75e83cbd6"
+    }
+  ]
 }
