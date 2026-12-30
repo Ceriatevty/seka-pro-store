@@ -87,7 +87,7 @@ export default {
    try{
     const body=await req.json().catch(()=>({})), listingId=clean(body.listingId,80), name=clean(body.name,100), phone=clean(body.phone,30), message=clean(body.message,500);
     if(!listingId||!name||!/^[-+0-9() ]{8,30}$/.test(phone)) return reply({error:"اكتب الاسم ورقم هاتف صحيح."},400);
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', sale_amount REAL, commission_amount REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
     const exists=await env.DB.prepare("SELECT id FROM marketplace_listings WHERE id=? AND status='approved'").bind(listingId).first();
     if(!exists) return reply({error:"المنتج غير متاح حاليًا."},404);
     const id=crypto.randomUUID();
@@ -103,6 +103,19 @@ export default {
    return reply({listings:rows.results||[]});
   }
 
+
+  if(url.pathname==="/api/admin/marketplace/lead-sale" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const body=await req.json().catch(()=>({})), id=clean(body.id,80), saleAmount=Number(body.saleAmount);
+   if(!id||!Number.isFinite(saleAmount)||saleAmount<=0) return reply({error:"أدخل قيمة بيع صحيحة."},400);
+   const lead=await env.DB.prepare("SELECT l.id,p.commission_rate FROM marketplace_leads l JOIN marketplace_listings p ON p.id=l.listing_id WHERE l.id=? AND l.status='new' AND p.status='approved'").bind(id).first();
+   if(!lead||!lead.commission_rate) return reply({error:"الطلب غير موجود أو لا توجد عمولة متفق عليها."},404);
+   const commission=Math.round(saleAmount*lead.commission_rate)/100;
+   const result=await env.DB.prepare("UPDATE marketplace_leads SET status='sold',sale_amount=?,commission_amount=? WHERE id=? AND status='new'").bind(saleAmount,commission,id).run();
+   if(!result.meta?.changes) return reply({error:"تم تحديث الطلب مسبقًا."},409);
+   return reply({ok:true,saleAmount,commissionAmount:commission,commissionRate:lead.commission_rate});
+  }
   if(url.pathname==="/api/admin/marketplace/leads" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
