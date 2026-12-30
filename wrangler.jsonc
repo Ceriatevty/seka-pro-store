@@ -12,8 +12,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "seka-orders",
-      "database_id": "621b525d-a530-4797-bf42-76d75e83cbd6"
+      "database_name": "seka-pro1",
+      "database_id": "06c94fda-e193-49cf-a906-fea389714b5e"
     }
   ],
   "r2_buckets": [
