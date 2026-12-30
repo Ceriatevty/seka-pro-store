@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123b32">
+<title>SEKA Marketplace | اعرض منتجك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.market-wrap{max-width:1100px;margin:auto;padding:38px 18px 65px}.market-hero{background:#123b32;color:#fff;padding:34px;border-radius:16px;margin-bottom:28px}.market-hero h1{font-size:clamp(27px,5vw,42px);margin:8px 0}.market-hero p{color:#d7e2d9;line-height:2;max-width:720px}.market-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.market-tabs button{border:1px solid #dfe5db;border-radius:30px;background:#fff;padding:10px 17px;font:700 12px Cairo;cursor:pointer}.market-tabs button.active{background:#123b32;color:#fff}.market-panel{display:none}.market-panel.active{display:block}.market-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#f8f9f5;border:1px solid #e6eadf;border-radius:14px;padding:22px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3d8;border-radius:8px;padding:11px 12px;background:#fff;font:12px Cairo}.field textarea{min-height:100px;resize:vertical}.check{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.8}.submit-market{border:0;border-radius:8px;background:#123b32;color:white;padding:12px 20px;font:800 13px Cairo;cursor:pointer}.status{margin-top:14px;font-size:12px;line-height:1.8}.listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.listing-card{border:1px solid #e6eadf;border-radius:12px;overflow:hidden;background:#fff}.listing-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f3f5ef}.listing-body{padding:13px}.listing-body h3{font-size:14px;margin:5px 0}.listing-body p{font-size:11px;color:#718078;line-height:1.8}.listing-price{font-weight:900;color:#123b32}.lead-form{display:none;margin-top:12px;padding:12px;background:#f6f8f2;border-radius:8px}.lead-form.open{display:grid;gap:8px}.lead-form input,.lead-form textarea{width:100%;padding:9px;border:1px solid #dce3d8;border-radius:7px;font:12px Cairo}.lead-form button{background:#123b32;color:#fff;border:0;border-radius:7px;padding:9px;font:700 11px Cairo}.fineprint{font-size:10px;color:#78847c;line-height:1.9;margin-top:18px}.back-link{display:inline-block;margin-bottom:18px;color:#dce8a8;font-size:12px;font-weight:800}
+@media(max-width:700px){.market-form{grid-template-columns:1fr;padding:15px}.field.full{grid-column:auto}.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-hero{padding:24px 19px}}
+@media(max-width:390px){.listing-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="announcement">SEKA MARKETPLACE — سوقك لعرض منتجاتك</div>
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark">S</span><span>SEKA<small>SMART PICKS. BETTER DAYS.</small></span></a><div class="header-actions"><a class="cart-button" href="/">العودة للمتجر</a></div></header>
+<main class="market-wrap">
+<section class="market-hero"><a class="back-link" href="/">← SEKA الرئيسية</a><span class="eyebrow">SEKA MARKETPLACE</span><h1>منتجك يستاهل يوصل لناس أكتر.</h1><p>اعرض منتجك على SEKA سواء كنت فردًا أو تاجرًا أو شركة. تقديم المنتج مجاني، ونراجع كل إعلان قبل نشره. عند البيع تُطبق عمولة متفق عليها مسبقًا مع البائع.</p></section>
+<div class="market-tabs"><button class="active" data-tab="browse">تصفح منتجات Marketplace</button><button data-tab="submit">اعرض منتجك مجانًا</button></div>
+<section class="market-panel active" id="browse"><div class="section-heading"><div><span class="eyebrow">من البائعين المشاركين</span><h2>منتجات Marketplace</h2><p>المنتجات المعتمدة فقط تظهر هنا.</p></div></div><div class="listing-grid" id="listingGrid"></div><p class="status" id="browseStatus">جاري تحميل المنتجات...</p></section>
+<section class="market-panel" id="submit"><h2>بيانات المنتج والبائع</h2><p class="fineprint">التقديم مجاني ولا يعني النشر التلقائي. لن يظهر المنتج إلا بعد المراجعة والاتفاق على نسبة العمولة وشروطها.</p>
+<form class="market-form" id="sellerForm">
+<div class="field"><label for="sellerType">نوع العارض</label><select id="sellerType" required><option value="individual">فرد</option><option value="merchant">تاجر</option><option value="company">شركة</option></select></div>
+<div class="field"><label for="sellerName">اسم العارض / النشاط</label><input id="sellerName" maxlength="100" required></div>
+<div class="field"><label for="sellerPhone">رقم الهاتف للتواصل</label><input id="sellerPhone" type="tel" maxlength="30" placeholder="01xxxxxxxxx" required></div>
+<div class="field"><label for="sellerCity">المحافظة / المدينة</label><input id="sellerCity" maxlength="80" placeholder="مثال: الجيزة" required></div>
+<div class="field"><label for="productName">اسم المنتج</label><input id="productName" maxlength="120" required></div>
+<div class="field"><label for="productCategory">القسم</label><select id="productCategory" required><option value="home">البيت والمطبخ</option><option value="tech">إلكترونيات</option><option value="fashion">ملابس وإكسسوارات</option><option value="beauty">جمال وعناية</option><option value="pets">حيوانات أليفة</option><option value="sports">رياضة</option><option value="auto">سيارات</option><option value="other">أخرى</option></select></div>
+<div class="field"><label for="productPrice">السعر بالجنيه المصري</label><input id="productPrice" type="number" min="1" max="100000000" step="0.01" required></div>
+<div class="field"><label for="productImage">رابط صورة المنتج (https)</label><input id="productImage" type="url" placeholder="https://..." required></div>
+<div class="field full"><label for="productDescription">وصف المنتج</label><textarea id="productDescription" minlength="20" maxlength="1200" placeholder="اكتب وصفًا واضحًا وحالة المنتج ومواصفاته..." required></textarea></div>
+<div class="field full"><label class="check"><input id="sellerAgree" type="checkbox" required><span>أقر بصحة البيانات وامتلاكي حق عرض المنتج، وأوافق على مراجعة SEKA له، وعلى مناقشة نسبة العمولة وشروطها والاتفاق عليها قبل تفعيل الإعلان. أفهم أن التقديم مجاني ولا توجد رسوم إدراج.</span></label></div>
+<div class="field full"><button class="submit-market" type="submit">إرسال المنتج للمراجعة</button><div class="status" id="sellerStatus" aria-live="polite"></div></div>
+</form></section>
+<p class="fineprint">SEKA لا يستلم ثمن المنتج في هذه المرحلة ولا ينفذ الشحن. طلبات العملاء تُسجل لدى SEKA لمتابعة التواصل مع البائع. لا تُنشر المنتجات المحظورة أو المقلدة أو غير القانونية أو التي تنتهك حقوق الآخرين.</p>
+</main>
+<script src="/marketplace.js"></script>
+</body></html>
