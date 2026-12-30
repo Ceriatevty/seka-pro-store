@@ -49,3 +49,27 @@
 .digital-link b{font-size:17px;color:#91a85e}
 .digital-footnote{font-size:10px;color:#849087;line-height:1.8;margin:17px 0 0}
 @media(max-width:760px){.digital-section{padding:45px 16px}.digital-grid{grid-template-columns:1fr}.digital-art{height:170px}.digital-info p{min-height:0}.digital-mark{display:none}}
+
+
+/* SEKA Premium Digital Collection */
+.premium-section{max-width:1160px;margin:0 auto;padding:58px 20px;background:#f2f5ed}
+.premium-section .section-heading{margin-bottom:24px}
+.premium-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.premium-card{background:#fff;border:1px solid #e2e8dd;border-radius:13px;overflow:hidden;box-shadow:0 9px 28px #123b320a}
+.premium-top{height:178px;padding:19px 21px;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.premium-top span{font:800 10px Arial,sans-serif;letter-spacing:2px;opacity:.8}
+.premium-top b{font:900 27px/1.05 Arial,sans-serif;letter-spacing:-.7px}
+.premium-green{background:linear-gradient(135deg,#123b32,#50765a)}
+.premium-sand{background:linear-gradient(135deg,#7a8056,#b7a878)}
+.premium-blue{background:linear-gradient(135deg,#263e53,#7893a3)}
+.premium-body{padding:18px}
+.premium-body h3{font-size:17px;color:#123b32;margin:7px 0}
+.premium-body p{font-size:11px;color:#718078;line-height:1.9;min-height:62px}
+.premium-price{font-size:26px;font-weight:900;color:#123b32;margin:12px 0 8px}
+.premium-price small{font-size:9px;font-weight:500;color:#7a887e}
+.coming-soon{display:block;background:#f3f5ef;border:1px dashed #c9d4c3;color:#6d7c70;border-radius:7px;padding:10px;text-align:center;font-size:10px;font-weight:800}
+.premium-note{margin-top:20px;padding:15px 17px;border:1px solid #dce5d4;border-radius:9px;color:#64756c;font-size:11px;line-height:1.9}
+.premium-note b{color:#123b32}
+.printables-link{display:flex;justify-content:space-between;max-width:100%;padding:16px 2px;color:#123b32;font-size:12px;font-weight:800}
+.printables-link span{font-size:18px;color:#8da35d}
+@media(max-width:760px){.premium-section{padding:42px 16px}.premium-grid{grid-template-columns:1fr}.premium-top{height:150px}.premium-body p{min-height:0}}
