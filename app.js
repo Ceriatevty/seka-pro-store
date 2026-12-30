@@ -84,13 +84,14 @@ const products = [
     brand: "Soundcore",
     category: "tech",
     categoryName: "إلكترونيات",
-    retailer: "نون مصر",
-    rating: "4.2",
-    description: "سماعة بلوتوث بصوت جهير قوي ووقت تشغيل يصل إلى 30 ساعة ومقاومة IPX5.",
-    price: "869",
+    retailer: "جوميا مصر",
+    rating: "4.1",
+    description: "سماعة بلوتوث بصوت جهير قوي ووقت تشغيل يصل إلى 30 ساعة ومقاومة IPX5. السعر والتقييم من صفحة جوميا وقت المراجعة.",
+    price: "855",
     currency: "EGP",
-    imageUrl: "",
-    affiliateUrl: "https://www.noon.com/egypt-ar/r50i-true-wireless-earbuds-with-extra-bass-powerful-music-experience-with-10mm-driver-black/N53409767A/p/?utm_source=C1000094L&utm_medium=referral",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/73/6845431/1.jpg?3867=",
+    affiliateUrl: "https://www.jumia.com.eg/soundcore-r50i-black-true-wireless-earbuds-with-10mm-drivers-big-bass-bluetooth-5.3-30h-playtime-ipx5-water-resistant-ai-clear-calls-2-mics-black-134548637.html",
+    linkType: "direct",
     status: "active"
   },
   {
@@ -487,6 +488,38 @@ const products = [
     affiliateUrl: "https://www.jumia.com.eg/innovation-cz-3462-car-phone-holder-with-strong-suction-cup-adjustable-arm-360-rotation-secure-anti-slip-grip-black-135452949.html",
     linkType: "direct",
     status: "active"
+  },
+  {
+    id: "jumia-universal-mini-electronics-travel-case",
+    name: "حافظة تنظيم إلكترونيات للسفر",
+    brand: "Generic",
+    category: "travel",
+    categoryName: "السفر والتنظيم",
+    retailer: "جوميا مصر",
+    rating: "4.0",
+    description: "حافظة صغيرة بطبقتين لتنظيم الكابلات والشواحن والباور بانك والملحقات؛ ظهر وقت المراجعة توفر وحدتين.",
+    price: "173",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/46/4241431/1.jpg?1889=",
+    affiliateUrl: "https://www.jumia.com.eg/generic-universal-mini-electronics-travel-case-lightweight-storage-pouch-for-cords-power-banks-batteries-and-accessories-134142464.html",
+    linkType: "direct",
+    status: "active"
+  },
+  {
+    id: "jumia-silicone-bottle-cleaning-brush",
+    name: "فرشاة سيليكون لتنظيف الزجاجات",
+    brand: "Taha Offer",
+    category: "home",
+    categoryName: "البيت والمطبخ",
+    retailer: "جوميا مصر",
+    rating: "3.8",
+    description: "فرشاة سيليكون طويلة لتنظيف الزجاجات وأدوات الشرب؛ راجع تقييمات المشترين قبل الاختيار.",
+    price: "18.28",
+    currency: "EGP",
+    imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/50/4031031/1.jpg?5351=",
+    affiliateUrl: "https://www.jumia.com.eg/generic-taha-offer-silicone-bottle-and-feeding-bottle-cleaning-brush-1-piece-130130405.html",
+    linkType: "direct",
+    status: "active"
   }
 
 ];
@@ -496,7 +529,7 @@ let sortMode = "featured";
 const grid = document.getElementById("productGrid");
 const emptyState = document.getElementById("emptyState");
 const money = (n, c = "EGP") => new Intl.NumberFormat("ar-EG", { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
-const categoryIcons = { tech: "⚡", home: "⌂", fashion: "✦", beauty: "✿", sports: "◉", auto: "◈", pets: "♡" };
+const categoryIcons = { tech: "⚡", home: "⌂", fashion: "✦", beauty: "✿", sports: "◉", auto: "◈", pets: "♡", travel: "✈" };
 const safeUrl = value => {
   try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; }
   catch { return ""; }
