@@ -27,11 +27,22 @@ export default {
     return reply({ok:true,orderId:id,message:"استلمنا طلبك للمراجعة. لن يتم إرسال الملف قبل تأكيد وصول التحويل."},201);
    }catch(e){return reply({error:"تعذر تسجيل الطلب الآن. حاول مرة أخرى لاحقًا."},500);}
   }
+  if(url.pathname==="/api/admin/receipt" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB||!env.PRIVATE_FILES) return reply({error:"التخزين غير مربوط."},503);
+   const id=clean(url.searchParams.get("id"),80);
+   const row=await env.DB.prepare("SELECT receipt_key FROM orders WHERE id=?").bind(id).first();
+   if(!row) return reply({error:"الإيصال غير موجود."},404);
+   const obj=await env.PRIVATE_FILES.get(row.receipt_key);
+   if(!obj) return reply({error:"الإيصال غير موجود."},404);
+   const headers=new Headers({"content-type":obj.httpMetadata?.contentType||"application/octet-stream","cache-control":"no-store","content-disposition":"inline"});
+   return new Response(obj.body,{headers});
+  }
   if(url.pathname==="/api/admin/orders" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB||!env.PRIVATE_FILES) return reply({error:"قاعدة البيانات أو التخزين غير مربوط."},503);
    const rows=await env.DB.prepare("SELECT id,customer_name,customer_phone,product_slug,amount,transfer_reference,status,created_at,reviewed_at,review_note,receipt_key FROM orders ORDER BY created_at DESC LIMIT 100").all();
-   const orders=await Promise.all((rows.results||[]).map(async o=>{const obj=await env.PRIVATE_FILES.get(o.receipt_key);return {...o,receiptUrl:obj?await (async()=>{const b=await obj.arrayBuffer();return 'data:'+(obj.httpMetadata?.contentType||'application/octet-stream')+';base64,'+btoa(String.fromCharCode(...new Uint8Array(b)));})():null};}));
+   const orders=(rows.results||[]).map(({receipt_key,...o})=>({...o,receiptUrl:"/api/admin/receipt?id="+encodeURIComponent(o.id)}));
    return reply({orders});
   }
   if(url.pathname==="/api/admin/review" && req.method==="POST"){
