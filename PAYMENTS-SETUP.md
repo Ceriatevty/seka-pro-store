@@ -1,5 +1,9 @@
 # SEKA Digital — Manual e& money workflow
 
+## Payment scope
+
+Physical products use the affiliate model: customers complete purchase on the original retailer site through a tracked partner link. This wallet workflow is only for SEKA digital products; it is not a card gateway or a checkout for physical affiliate products.
+
 ## What is in this release
 - A Worker API for wallet information, order submission, private receipt storage, and admin review.
 - A D1 migration at `migrations/0001_orders.sql`.
@@ -9,11 +13,11 @@
 ## Important: not live until Cloudflare resources are connected
 The Worker deliberately returns a service-unavailable response until both bindings exist. Do not advertise paid checkout yet.
 
-1. In Cloudflare Workers & Pages, open the `seka-pro-store` Worker and create a D1 database named `seka-orders`.
-2. Run the SQL in `migrations/0001_orders.sql` in that database's console.
+1. In Cloudflare Workers & Pages, open the `seka-pro-store` Worker and use the D1 database already declared in `wrangler.jsonc`: `seka-pro1` (binding name `DB`). Do not create a second database unless the existing database is confirmed unavailable.
+2. Run the SQL in `migrations/0001_orders.sql` in the `seka-pro1` database console if the `orders` table does not already exist.
 3. Create a private R2 bucket named `seka-private-digital`. Keep public access disabled.
 4. Add these bindings to the Worker:
-   - D1: variable name `DB`, database `seka-orders`.
+   - D1: variable name `DB`, database `seka-pro1` (already declared in `wrangler.jsonc`).
    - R2: variable name `PRIVATE_FILES`, bucket `seka-private-digital`.
 5. Add Worker secrets:
    - `SEKA_WALLET_NUMBER`: the e& money wallet number (never put it in GitHub).
