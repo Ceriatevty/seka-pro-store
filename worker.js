@@ -119,7 +119,7 @@ export default {
   if(url.pathname==="/api/admin/marketplace/leads" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
-   await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS marketplace_leads (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, message TEXT, status TEXT NOT NULL DEFAULT 'new', sale_amount REAL, commission_amount REAL, created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
    const rows=await env.DB.prepare("SELECT l.*,p.product_name,p.seller_name,p.seller_phone FROM marketplace_leads l JOIN marketplace_listings p ON p.id=l.listing_id ORDER BY l.created_at DESC LIMIT 200").all();
    return reply({leads:rows.results||[]});
   }
