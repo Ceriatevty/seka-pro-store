@@ -492,6 +492,7 @@ const products = [
 ];
 let activeFilter = "all";
 let query = "";
+let sortMode = "featured";
 const grid = document.getElementById("productGrid");
 const emptyState = document.getElementById("emptyState");
 const money = (n, c = "EGP") => new Intl.NumberFormat("ar-EG", { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
@@ -510,6 +511,17 @@ function renderProducts() {
     (activeFilter === "all" || p.category === activeFilter) &&
     [p.name, p.categoryName, p.brand, p.retailer].join(" ").toLowerCase().includes(query.toLowerCase())
   );
+  shown.sort((a, b) => {
+    if (sortMode === "price-asc" || sortMode === "price-desc") {
+      const pa = Number(a.price) || Number.POSITIVE_INFINITY;
+      const pb = Number(b.price) || Number.POSITIVE_INFINITY;
+      return sortMode === "price-asc" ? pa - pb : pb - pa;
+    }
+    if (sortMode === "rating") return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+    return 0;
+  });
+  const resultCount = document.getElementById("resultCount");
+  if (resultCount) resultCount.textContent = `عرض ${shown.length} من ${liveProducts.length} منتج`;
 
   grid.innerHTML = shown.map(p => {
     const imageUrl = safeUrl(p.imageUrl);
@@ -538,6 +550,7 @@ document.getElementById("filters").addEventListener("click", e => {
   renderProducts();
 });
 document.getElementById("searchInput").addEventListener("input", e => { query = e.target.value.trim(); renderProducts(); });
+document.getElementById("sortProducts").addEventListener("change", e => { sortMode = e.target.value; renderProducts(); });
 document.getElementById("searchFocus").addEventListener("click", () => {
   document.getElementById("searchInput").focus();
   document.getElementById("products").scrollIntoView({ behavior: "smooth" });
