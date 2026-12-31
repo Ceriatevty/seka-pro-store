@@ -20,7 +20,7 @@
 1. Download the launch ZIP: `SEKA-PRO-DIGITAL-FULL-BUNDLE.zip`.
 2. Open `/digital/admin-files.html`.
 3. Enter `SEKA_ADMIN_TOKEN`, select the ZIP, and upload it.
-4. The page extracts the ten paid product files, the Money Master budget spreadsheet, the Business Control operations workbook, and the three free sample files in the browser, then stores them in private D1 records. Paid files are not placed in the public website directory or public GitHub repository.
+4. The page extracts the ten paid product files, the Money Master budget spreadsheet, the Business Control operations workbook, and the three free sample files in the browser, then stores them in private D1 records. Paid files are not placed in the public website directory or public GitHub repository. The supplied full launch archive contains 15 uploadable files in total.
 
 ## Customer flow
 1. Customer chooses one of the ten products and opens checkout.
