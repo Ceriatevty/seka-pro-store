@@ -245,3 +245,8 @@ footer p,.demo-note,.footer-links{color:#777b86}
 .printables-link span{color:#a27d3d}
 :focus-visible{outline:3px solid #c8a45d;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.product-card,.digital-card,.cart-button,.primary-button{transition:none}}
+
+/* SEKA PRO royal scorpion identity */
+:root{--green:#111b2e;--green2:#c8a45d;--cream:#fbf8f2;--ink:#202633;--muted:#7c8290;--line:#e8e1d5}
+.brand{color:#c8a45d}.brand-logo{display:block;width:clamp(142px,16vw,190px);height:54px;object-fit:contain}.brand-mark{background:#111b2e;color:#c8a45d;border:1px solid #c8a45d}.announcement{background:#111b2e;color:#f5e7c4}.cart-button,.primary-button,.outbound-button{background:#111b2e;border:1px solid #c8a45d;color:#f7e7c0}.cart-button:hover,.primary-button:hover,.outbound-button:hover{background:#26334b}.hero h1,.section-heading h2{color:#111b2e}.hero h1 em,.section-heading h2 em,.eyebrow{color:#b38a42}.hero-art{background:radial-gradient(ellipse,#e9dfcd,#fbf8f2 75%)}.art-orbit{border-color:#d8c49a}.card-back{background:#d9c59b;color:#111b2e}.card-front{background:#111b2e}.benefits{background:#fbf8f2}.benefits span{color:#b38a42}.filter.active,.filter:hover{background:#111b2e;border-color:#c8a45d}.product-photo-placeholder{background:linear-gradient(135deg,#fbf8f2,#e9e1d2);color:#111b2e}.closing-banner{background:#111b2e;border:1px solid #c8a45d}.light-button{background:#c8a45d;color:#111b2e}.digital-art{background:linear-gradient(135deg,#111b2e,#29364e);color:#f4dfad}
+@media(max-width:760px){.brand-logo{width:145px;height:46px}}
