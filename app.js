@@ -601,7 +601,7 @@ function renderProducts() {
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
       <div class="product-bottom"><span class="price">${p.price ? `آخر سعر مرصود: ${escapeHTML(p.price)} ج.م` : "السعر والتوفر لدى المتجر"}</span></div>
-      <a class="outbound-button" href="${safeUrl(p.affiliateUrl)}" target="_blank" rel="${p.linkType === "direct" ? "noopener" : "sponsored nofollow noopener"}">اشتري من ${escapeHTML(p.retailer || "المتجر الأصلي")} <span>↗</span></a>
+      <a class="outbound-button" href="${safeUrl(p.affiliateUrl) || safeUrl(p.originalUrl)}" target="_blank" rel="${p.affiliateUrl ? "sponsored nofollow noopener" : "noopener"}">اشتري من ${escapeHTML(p.retailer || "المتجر الأصلي")} <span>↗</span></a>
     </div></article>`;
   }).join("");
 
