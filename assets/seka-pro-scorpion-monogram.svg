@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" role="img" aria-labelledby="title desc">
+<title id="title">SEKA PRO scorpion monogram</title><desc id="desc">Gold scorpion above an intertwined S and M monogram with SEKA PRO wordmark.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".38" stop-color="#d9ad55"/><stop offset=".72" stop-color="#a87528"/><stop offset="1" stop-color="#f7d982"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9da7b4"/></linearGradient></defs>
+<g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M255 49 C255 22 276 12 294 22 C309 31 303 48 288 53 C278 56 269 51 267 43"/>
+<path d="M288 53 C305 55 316 48 323 37 C330 24 343 20 352 28 C359 36 352 47 342 48"/>
+<path d="M246 52 C229 44 216 49 210 62 L195 79 M250 57 L231 78 M260 58 L251 82 M271 58 L281 80 M282 55 L301 72"/>
+<path d="M196 79 L185 91 M195 79 L178 77 M301 72 L316 84 M301 72 L318 69"/>
+</g>
+<path d="M259 49 C244 43 232 51 232 63 C232 78 251 84 269 74 C287 64 290 45 278 35" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<path d="M99 110 C99 83 123 68 154 68 C181 68 199 81 199 101 C199 121 179 130 150 137 C120 144 104 151 104 166 C104 181 123 189 151 189" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" transform="translate(0,-16)"/>
+<path d="M211 151 V72 L259 124 L307 72 V151" fill="none" stroke="url(#silver)" stroke-width="13" stroke-linejoin="round"/>
+<path d="M99 110 C126 92 160 93 185 110" fill="none" stroke="#f5d17c" stroke-width="3" opacity=".8"/>
+<text x="260" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="900" letter-spacing="5" fill="url(#gold)">SEKA PRO</text>
+</svg>
