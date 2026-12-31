@@ -27,6 +27,20 @@ export default {
     return reply({ok:true,orderId:id,message:"استلمنا طلبك للمراجعة. لن يتم إرسال الملف قبل تأكيد وصول التحويل."},201);
    }catch(e){return reply({error:"تعذر تسجيل الطلب الآن. حاول مرة أخرى لاحقًا."},500);}
   }
+  if(url.pathname==="/api/orders/download" && req.method==="GET"){
+   if(!env.DB||!env.PRIVATE_FILES) return reply({error:"خدمة التسليم غير مهيأة."},503);
+   const token=clean(url.searchParams.get("token"),100);
+   if(!/^[0-9a-f-]{36}$/i.test(token)) return reply({error:"رابط التنزيل غير صالح."},400);
+   const row=await env.DB.prepare("SELECT product_slug,download_expires_at FROM orders WHERE download_token=? AND status='paid'").bind(token).first();
+   if(!row) return reply({error:"الرابط غير موجود أو لم يتم اعتماد الدفع."},404);
+   if(!row.download_expires_at||Date.parse(row.download_expires_at.replace(" ","T")+"Z")<Date.now()) return reply({error:"انتهت صلاحية رابط التنزيل. تواصل مع دعم SEKA."},410);
+   const files={"business-control":"digital-deliveries/business-control.zip","money-master":"digital-deliveries/money-master.zip","career-launch":"digital-deliveries/career-launch.zip"};
+   const key=files[row.product_slug];
+   if(!key) return reply({error:"ملف المنتج غير مربوط بعد."},503);
+   const obj=await env.PRIVATE_FILES.get(key);
+   if(!obj) return reply({error:"ملف المنتج لم يُرفع إلى التخزين الخاص بعد."},503);
+   return new Response(obj.body,{headers:{"content-type":"application/zip","content-disposition":'attachment; filename="SEKA-PRO-'+row.product_slug+'.zip"',"cache-control":"private, no-store","x-content-type-options":"nosniff"}});
+  }
   if(url.pathname==="/api/admin/receipt" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB||!env.PRIVATE_FILES) return reply({error:"التخزين غير مربوط."},503);
@@ -50,9 +64,11 @@ export default {
    if(!env.DB) return reply({error:"قاعدة البيانات غير مربوطة."},503);
    const body=await req.json().catch(()=>({})), id=clean(body.id,80), status=body.status, note=clean(body.note,500);
    if(!id||!["paid","rejected"].includes(status)) return reply({error:"بيانات المراجعة غير صحيحة."},400);
-   const result=await env.DB.prepare("UPDATE orders SET status=?, reviewed_at=datetime('now'), review_note=? WHERE id=? AND status='pending'").bind(status,note,id).run();
+   const token=status==="paid"?crypto.randomUUID():null;
+   const expiry=status==="paid"?new Date(Date.now()+7*24*60*60*1000).toISOString().replace("T"," ").slice(0,19):null;
+   const result=await env.DB.prepare("UPDATE orders SET status=?, reviewed_at=datetime('now'), review_note=?, download_token=?, download_expires_at=? WHERE id=? AND status='pending'").bind(status,note,token,expiry,id).run();
    if(!result.meta?.changes) return reply({error:"الطلب غير موجود أو تمت مراجعته."},409);
-   return reply({ok:true});
+   return reply({ok:true,...(token?{downloadUrl:"/api/orders/download?token="+token,expiresAt:expiry}: {})});
   }
 
   if(url.pathname==="/api/marketplace/listings" && req.method==="GET"){
