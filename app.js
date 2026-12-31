@@ -1,7 +1,7 @@
 // SEKA affiliate catalog — Egypt first, Saudi Arabia next.
 // Noon tracking parameters reused from the partner link previously shared for SEKA.
 // Price snapshots observed on Noon Egypt on 30 Dec 2026; retailers may change them at any time.
-const products = [
+const sourceProducts = [
   {
     id: "anker-powerport-iii-20w",
     name: "شاحن Anker PowerPort III 20W",
@@ -523,6 +523,33 @@ const products = [
   }
 
 ];
+
+// Public catalog contract: keep exactly these 13 fields on every product.
+// Noon affiliate links retain SEKA tracking; other retailers use their original
+// product URL until a verified affiliate link is available.
+const products = sourceProducts.map(p => {
+  const original = new URL(p.affiliateUrl);
+  original.search = "";
+  original.hash = "";
+  const isNoonTracked = original.hostname === "www.noon.com" &&
+    original.pathname.startsWith("/egypt-") &&
+    new URL(p.affiliateUrl).searchParams.get("utm_source") === "C1000094L";
+  return {
+    name: p.name,
+    category: p.category,
+    categoryName: p.categoryName,
+    brand: p.brand || "غير محدد",
+    retailer: p.retailer,
+    description: p.description || "",
+    price: Number.parseFloat(p.price) || 0,
+    currency: p.currency || "EGP",
+    rating: p.rating || "",
+    imageUrl: p.imageUrl || "",
+    originalUrl: original.href,
+    affiliateUrl: isNoonTracked ? p.affiliateUrl : "",
+    status: p.status === "active" && Boolean(original.href) ? "active" : "inactive"
+  };
+});
 let activeFilter = "all";
 let query = "";
 let sortMode = "featured";
@@ -539,22 +566,10 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 })[char]);
 
 function renderProducts() {
-  // Affiliate-only storefront: publish products only when the outbound URL is a
-  // Noon Egypt partner link carrying SEKA's known tracking source. Direct retailer
-  // URLs stay out of the public catalog until a verified affiliate URL is supplied.
-  const liveProducts = products.filter(p => {
-    if (p.status !== "active") return false;
-    const href = safeUrl(p.affiliateUrl);
-    if (!href) return false;
-    try {
-      const url = new URL(href);
-      return url.hostname === "www.noon.com" &&
-        url.pathname.startsWith("/egypt-") &&
-        url.searchParams.get("utm_source") === "C1000094L";
-    } catch {
-      return false;
-    }
-  });
+  // Publish active products with a valid original retailer URL. Use the tracked
+  // affiliate URL only when SEKA's Noon tracking source is present; otherwise link
+  // directly to the original retailer and do not imply a commission is earned.
+  const liveProducts = products.filter(p => p.status === "active" && safeUrl(p.originalUrl));
   const shown = liveProducts.filter(p =>
     (activeFilter === "all" || p.category === activeFilter) &&
     [p.name, p.categoryName, p.brand, p.retailer].join(" ").toLowerCase().includes(query.toLowerCase())
@@ -582,7 +597,7 @@ function renderProducts() {
       : `<div class="product-visual product-photo-placeholder"><span class="symbol">${categoryIcons[p.category] || "✦"}</span><small>${escapeHTML(p.brand || "SEKA PICK")}</small></div>`;
     return `<article class="product-card">
       ${image}
-      <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)} · ${p.linkType === "direct" ? "رابط مباشر" : "رابط عمولة"}</span><h3>${escapeHTML(p.name)}</h3>
+      <div class="product-info"><span class="product-category">${escapeHTML(p.categoryName)} · ${p.affiliateUrl ? "رابط عمولة" : "رابط مباشر"}</span><h3>${escapeHTML(p.name)}</h3>
       <p class="product-description">${escapeHTML(p.description || "")}</p>
       <div class="product-meta"><span>${escapeHTML(p.retailer || "المتجر الأصلي")}</span>${p.rating ? `<span>★ ${escapeHTML(p.rating)}</span>` : ""}</div>
       <div class="product-bottom"><span class="price">${p.price ? `آخر سعر مرصود: ${escapeHTML(p.price)} ج.م` : "السعر والتوفر لدى المتجر"}</span></div>
