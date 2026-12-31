@@ -17,10 +17,10 @@
 5. The Worker creates the `digital_files` table when the admin uploads the product bundle and adds the order download-token columns if they are missing.
 
 ## One-time product file upload
-1. Download the launch ZIP: `SEKA-DIGITAL-First-10-Products-and-Free-Samples.zip`.
+1. Download the launch ZIP: `SEKA-PRO-DIGITAL-FULL-BUNDLE.zip`.
 2. Open `/digital/admin-files.html`.
 3. Enter `SEKA_ADMIN_TOKEN`, select the ZIP, and upload it.
-4. The page extracts the ten paid product files, the Money Master budget spreadsheet, and the three free sample files in the browser, then stores them in private D1 records. Paid files are not placed in the public website directory or public GitHub repository.
+4. The page extracts the ten paid product files, the Money Master budget spreadsheet, the Business Control operations workbook, and the three free sample files in the browser, then stores them in private D1 records. Paid files are not placed in the public website directory or public GitHub repository.
 
 ## Customer flow
 1. Customer chooses one of the ten products and opens checkout.
