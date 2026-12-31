@@ -13,7 +13,7 @@ const PRODUCTS = {
 const DIGITAL_FILE_ALLOWLIST = {
   "money-master": ["money-master-bilingual-editable.docx", "money-master-editable-budget.xlsx"],
   "debt-free": ["debt-roadmap-bilingual-editable.docx"],
-  "business-control": ["business-control-bilingual-editable.docx"],
+  "business-control": ["business-control-bilingual-editable.docx", "SEKA-Business-Control-Premium.xlsx"],
   "profit-lab": ["profit-lab-bilingual-editable.docx"],
   "career-launch": ["career-launch-bilingual-editable.docx"],
   "job-search": ["job-search-bilingual-editable.docx"],
