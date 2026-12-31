@@ -1,8 +1,40 @@
 const PRODUCTS = {
-  "business-control": { name: "Business Control Kit", amount: 249 },
-  "money-master": { name: "Money Master Bundle", amount: 149 },
-  "career-launch": { name: "Career Launch Kit", amount: 129 }
+  "money-master": { name: "Money Master Planner", amount: 149 },
+  "debt-free": { name: "Debt-Free Roadmap", amount: 99 },
+  "business-control": { name: "Small Business Control Kit", amount: 249 },
+  "profit-lab": { name: "Smart Pricing & Profit Lab", amount: 129 },
+  "career-launch": { name: "Career Launch CV Kit", amount: 129 },
+  "job-search": { name: "Job Search Command Center", amount: 99 },
+  "study-sprint": { name: "Study Sprint Planner", amount: 79 },
+  "home-command": { name: "Family & Home Command Planner", amount: 79 },
+  "creator-kit": { name: "Content Creator Starter Kit", amount: 99 },
+  "pet-care": { name: "Pet Care & Training Tracker", amount: 79 }
 };
+const DIGITAL_FILE_ALLOWLIST = {
+  "money-master": ["money-master-bilingual-editable.docx", "money-master-editable-budget.xlsx"],
+  "debt-free": ["debt-roadmap-bilingual-editable.docx"],
+  "business-control": ["business-control-bilingual-editable.docx"],
+  "profit-lab": ["profit-lab-bilingual-editable.docx"],
+  "career-launch": ["career-launch-bilingual-editable.docx"],
+  "job-search": ["job-search-bilingual-editable.docx"],
+  "study-sprint": ["study-sprint-bilingual-editable.docx"],
+  "home-command": ["home-command-bilingual-editable.docx"],
+  "creator-kit": ["creator-kit-bilingual-editable.docx"],
+  "pet-care": ["pet-care-bilingual-editable.docx"],
+  "free-weekly-reset": ["free-weekly-reset-bilingual.docx"],
+  "free-content-calendar": ["free-content-calendar-bilingual.docx"],
+  "free-pet-care-log": ["free-pet-care-log-bilingual.docx"]
+};
+async function ensureDigitalTables(db) {
+  await db.prepare("CREATE TABLE IF NOT EXISTS digital_files (file_name TEXT PRIMARY KEY, product_slug TEXT NOT NULL, content_type TEXT NOT NULL, file_data BLOB NOT NULL, is_free INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+}
+async function ensureOrderDeliveryColumns(db) {
+  for (const sql of [
+    "ALTER TABLE orders ADD COLUMN download_token TEXT",
+    "ALTER TABLE orders ADD COLUMN download_expires_at TEXT",
+    "CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_download_token ON orders(download_token)"
+  ]) { try { await db.prepare(sql).run(); } catch {} }
+}
 const json = (data, status=200) => new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 const cors = {"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"Content-Type,Authorization"};
 function reply(data,status=200){const r=json(data,status);const h=new Headers(r.headers);Object.entries(cors).forEach(([k,v])=>h.set(k,v));return new Response(r.body,{status,headers:h});}
@@ -15,6 +47,7 @@ export default {
   if(url.pathname==="/api/payment-info" && req.method==="GET") return reply({walletNumber:env.SEKA_WALLET_NUMBER||"",walletName:"e& money",available:!!env.SEKA_WALLET_NUMBER});
   if(url.pathname==="/api/orders" && req.method==="POST"){
    if(!env.DB) return reply({error:"قاعدة بيانات الطلبات غير متاحة."},503);
+   if(!env.SEKA_WALLET_NUMBER) return reply({error:"الدفع غير مفعّل حاليًا. تواصل مع SEKA قبل التحويل."},503);
    try{
     const form=await req.formData();
     const name=clean(form.get("name"),100), phone=clean(form.get("phone"),30), slug=clean(form.get("product"),40), ref=clean(form.get("reference"),80);
@@ -30,7 +63,8 @@ export default {
   if(url.pathname==="/api/admin/orders" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB) return reply({error:"قاعدة البيانات غير مربوطة."},503);
-   const rows=await env.DB.prepare("SELECT id,customer_name,customer_phone,product_slug,amount,transfer_reference,status,created_at,reviewed_at,review_note,receipt_key FROM orders ORDER BY created_at DESC LIMIT 100").all();
+   await ensureOrderDeliveryColumns(env.DB);
+   const rows=await env.DB.prepare("SELECT id,customer_name,customer_phone,product_slug,amount,transfer_reference,status,created_at,reviewed_at,review_note,download_token,download_expires_at,receipt_key FROM orders ORDER BY created_at DESC LIMIT 100").all();
    const orders=(rows.results||[]).map(({receipt_key,...o})=>o);
    return reply({orders});
   }
@@ -39,13 +73,63 @@ export default {
    if(!env.DB) return reply({error:"قاعدة البيانات غير مربوطة."},503);
    const body=await req.json().catch(()=>({})), id=clean(body.id,80), status=body.status, note=clean(body.note,500);
    if(!id||!["paid","rejected"].includes(status)) return reply({error:"بيانات المراجعة غير صحيحة."},400);
+   await ensureOrderDeliveryColumns(env.DB);
    const token=status==="paid"?crypto.randomUUID():null;
    const expiry=status==="paid"?new Date(Date.now()+7*24*60*60*1000).toISOString().replace("T"," ").slice(0,19):null;
    const result=await env.DB.prepare("UPDATE orders SET status=?, reviewed_at=datetime('now'), review_note=?, download_token=?, download_expires_at=? WHERE id=? AND status='pending'").bind(status,note,token,expiry,id).run();
    if(!result.meta?.changes) return reply({error:"الطلب غير موجود أو تمت مراجعته."},409);
-   return reply({ok:true,message:token?"تم اعتماد الدفع. يجب تسليم المنتج يدويًا للعميل.":"تم تحديث حالة الطلب."});
+   return reply({ok:true,message:token?"تم اعتماد الدفع. رابط تنزيل المنتج صالح لمدة 7 أيام.":"تم تحديث حالة الطلب.",downloadUrl:token?"/digital/delivery.html?token="+encodeURIComponent(token):null});
   }
 
+  if(url.pathname==="/api/admin/digital-files" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await ensureDigitalTables(env.DB);
+   const rows=await env.DB.prepare("SELECT file_name,product_slug,content_type,is_free,updated_at FROM digital_files ORDER BY product_slug,file_name").all();
+   return reply({files:rows.results||[]});
+  }
+  if(url.pathname==="/api/admin/digital-files" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    const form=await req.formData(), slug=clean(form.get("slug"),40), file=form.get("file");
+    if(!file||typeof file.arrayBuffer!=="function"||!DIGITAL_FILE_ALLOWLIST[slug]||!DIGITAL_FILE_ALLOWLIST[slug].includes(file.name)) return reply({error:"اسم الملف أو المنتج غير مسموح."},400);
+    if(file.size>1500000) return reply({error:"حجم الملف أكبر من الحد المسموح."},413);
+    await ensureDigitalTables(env.DB);
+    const isFree=slug.startsWith("free-")?1:0, bytes=await file.arrayBuffer();
+    await env.DB.prepare("INSERT INTO digital_files (file_name,product_slug,content_type,file_data,is_free,updated_at) VALUES (?,?,?,?,?,datetime('now')) ON CONFLICT(file_name) DO UPDATE SET product_slug=excluded.product_slug,content_type=excluded.content_type,file_data=excluded.file_data,is_free=excluded.is_free,updated_at=datetime('now')").bind(file.name,slug,file.type||"application/octet-stream",bytes,isFree).run();
+    return reply({ok:true,fileName:file.name,productSlug:slug,isFree:!!isFree},201);
+   }catch(e){return reply({error:"تعذر حفظ الملف في قاعدة البيانات."},500);}
+  }
+  if(url.pathname==="/api/digital/sample" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const slug=clean(url.searchParams.get("slug"),40);
+   await ensureDigitalTables(env.DB);
+   const file=await env.DB.prepare("SELECT file_name,content_type,file_data FROM digital_files WHERE product_slug=? AND is_free=1").bind(slug).first();
+   if(!file) return reply({error:"العينة غير مرفوعة بعد."},404);
+   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition:"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"public, max-age=3600"}});
+  }
+  if(url.pathname==="/api/digital/order-files" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const token=clean(url.searchParams.get("token"),100);
+   await ensureOrderDeliveryColumns(env.DB);
+   const order=await env.DB.prepare("SELECT product_slug FROM orders WHERE status='paid' AND download_token=? AND (download_expires_at IS NULL OR download_expires_at>datetime('now'))").bind(token).first();
+   if(!order) return reply({error:"رابط التنزيل غير صالح أو انتهت صلاحيته."},403);
+   await ensureDigitalTables(env.DB);
+   const rows=await env.DB.prepare("SELECT file_name,content_type FROM digital_files WHERE product_slug=? AND is_free=0 ORDER BY file_name").bind(order.product_slug).all();
+   return reply({productSlug:order.product_slug,files:rows.results||[]});
+  }
+  if(url.pathname==="/api/digital/download" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const token=clean(url.searchParams.get("token"),100), fileName=clean(url.searchParams.get("file"),180);
+   await ensureOrderDeliveryColumns(env.DB);
+   const order=await env.DB.prepare("SELECT product_slug FROM orders WHERE status='paid' AND download_token=? AND (download_expires_at IS NULL OR download_expires_at>datetime('now'))").bind(token).first();
+   if(!order) return reply({error:"رابط التنزيل غير صالح أو انتهت صلاحيته."},403);
+   await ensureDigitalTables(env.DB);
+   const file=await env.DB.prepare("SELECT file_name,content_type,file_data FROM digital_files WHERE product_slug=? AND file_name=? AND is_free=0").bind(order.product_slug,fileName).first();
+   if(!file) return reply({error:"الملف غير متاح لهذا الطلب."},404);
+   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition:"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"private, no-store"}});
+  }
   if(url.pathname==="/api/marketplace/listings" && req.method==="GET"){
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
    try{
