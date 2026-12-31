@@ -107,7 +107,7 @@ export default {
    await ensureDigitalTables(env.DB);
    const file=await env.DB.prepare("SELECT file_name,content_type,file_data FROM digital_files WHERE product_slug=? AND is_free=1").bind(slug).first();
    if(!file) return reply({error:"العينة غير مرفوعة بعد."},404);
-   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition:"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"public, max-age=3600"}});
+   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"public, max-age=3600"}});
   }
   if(url.pathname==="/api/digital/order-files" && req.method==="GET"){
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
@@ -128,7 +128,7 @@ export default {
    await ensureDigitalTables(env.DB);
    const file=await env.DB.prepare("SELECT file_name,content_type,file_data FROM digital_files WHERE product_slug=? AND file_name=? AND is_free=0").bind(order.product_slug,fileName).first();
    if(!file) return reply({error:"الملف غير متاح لهذا الطلب."},404);
-   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition:"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"private, no-store"}});
+   return new Response(file.file_data,{headers:{...cors,"content-type":file.content_type,"content-disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(file.file_name),"cache-control":"private, no-store"}});
   }
   if(url.pathname==="/api/marketplace/listings" && req.method==="GET"){
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
