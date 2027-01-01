@@ -240,7 +240,7 @@ export default {
    }catch(e){
     if(reservedProductId&&reservedQty){try{await env.DB.prepare("UPDATE own_products SET stock=stock+?,updated_at=datetime('now') WHERE id=?").bind(reservedQty,reservedProductId).run();}catch{}}
     return reply({error:"تعذر تسجيل الطلب. حاول مرة أخرى."},500);
-   }}
+   }
   }
   if(url.pathname==="/api/admin/own-products" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
