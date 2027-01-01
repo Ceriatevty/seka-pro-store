@@ -92,7 +92,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/73/6845431/1.jpg?3867=",
     affiliateUrl: "https://www.jumia.com.eg/soundcore-r50i-black-true-wireless-earbuds-with-10mm-drivers-big-bass-bluetooth-5.3-30h-playtime-ipx5-water-resistant-ai-clear-calls-2-mics-black-134548637.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "foldable-aluminium-laptop-stand",
@@ -107,7 +107,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-ar/aluminium-foldable-stand-notebook-support-laptop-base-macbook-pro-holder-adjustable-bracket-grey/N44646334A/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "huawei-band-10",
@@ -137,7 +137,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-en/360-rotating-makeup-organizer-adjustable-cosmetic-storage-display-case-large-capacity-cosmetic-shelf-acrylic-clear/N52425126A/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-fresh-egk17000",
@@ -153,7 +153,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/44/7023031/1.jpg",
     affiliateUrl: "https://www.jumia.com.eg/fresh-egk-17000-electric-glass-kettle-1.7-liter-transparent-and-black-2200watt-130320744.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-activ-sneaker",
@@ -169,7 +169,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/59/2619431/1.jpg",
     affiliateUrl: "https://www.jumia.com.eg/activ-white-perforated-lace-up-unisext-sneaker-134916295.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-maybelline-falsies",
@@ -185,7 +185,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/88/994032/1.jpg",
     affiliateUrl: "https://www.jumia.com.eg/maybelline-falsies-lash-lift-washable-mascara-dramatic-length-and-volume-23049988.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "pet-cat-water-fountain",
@@ -200,7 +200,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-ar/transparent-cat-water-fountain-smart-automatic-drinking-dispenser-with-ultra-quiet-pump/Z7FAEC749EC8B2EBE75EFZ/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "pet-dog-training-pads-10",
@@ -215,7 +215,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-en/pet-training-pads-for-puppy-60-90-cm-10-pcs/ZBFD49844833529AD8194Z/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "pet-cat-litter-box",
@@ -230,7 +230,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-en/cats-litter-box-with-removable-sides-40x32-cm/ZBC5567860BED8499668DZ/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "pet-cat-harness-leash",
@@ -245,7 +245,7 @@ const sourceProducts = [
     currency: "EGP",
     imageUrl: "",
     affiliateUrl: "https://www.noon.com/egypt-en/cats-lead-leash-harness-walking-chest-strap-48-grams/ZD5B9F437279844646C68Z/p/?utm_source=C1000094L&utm_medium=referral",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "amazon-soundcore-r60i-nc",
@@ -261,7 +261,7 @@ const sourceProducts = [
     imageUrl: "https://cdn.shopify.com/s/files/1/0656/6638/4032/files/D1202G11_D1202G21_D1202G51_D1202G31_Listing_Image_others_TD01_V1_74f798f3-88f9-43bd-8de9-9271a08fa824.png?v=1764670847",
     affiliateUrl: "https://www.amazon.eg/dp/B0GNSJBNQM",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   }
   ,
   {
@@ -278,7 +278,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/8995/web-image-product-product-14003-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/adjustable-pet-harness-leash-set-8995",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-doco-large-harness",
@@ -294,7 +294,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/4100/web-image-product-product-4278-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/doco-nylon-harness-large-2-5-x-65-99cm-4100",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-cat-litter-tray",
@@ -310,7 +310,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/4564/web-image-product-product-9928-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/ue-cat-litter-box-4564",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-self-cleaning-brush",
@@ -326,7 +326,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/5689/web-image-product-product-6903-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/ue-pet-brush-large-5689",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-cat-scratching-mat",
@@ -342,7 +342,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/8290/web-image-product-product-12793-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/cat-face-scratching-mat-with-hanging-toy-ball-2-in-1-wall-floor-scratch-pad-cotton-rope-cat-scratcher-bed-for-healthy-claws-8290",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-cat-track-toy",
@@ -358,7 +358,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/9438/web-image-product-product-15104-image_1920-w600.webp",
     affiliateUrl: "https://petsegypt.com/product/auto-c5653cdc69a049589fe4de419f1e5042",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-dog-rope-ball",
@@ -374,7 +374,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/8660/web-image-product-image-4511-image_1920-w600.webp",
     affiliateUrl: "https://petsegypt.com/product/hard-rubber-dog-toy-ball-with-rope-32-cm-durable-bouncy-ball-for-dogs-chew-fetch-training-toy-for-dogs-6cm-1-pc-color-red-8660",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "petsegypt-kong-stuff-a-ball",
@@ -390,7 +390,7 @@ const sourceProducts = [
     imageUrl: "https://images.petsegypt.com/products/6066/web-image-product-product-7700-image_1920-w600.webp",
     affiliateUrl: "https://www.petsegypt.com/product/kong-stuff-a-ball-medium-red-6066",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   }
   ,
   {
@@ -407,7 +407,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/19/055141/1.jpg?8182=",
     affiliateUrl: "https://www.jumia.com.eg/hoho-stainless-steel-electric-kettle-1.5l-silver-14155091.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-maxplast-sports-bottle",
@@ -423,7 +423,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/50/8302431/2.jpg?3910=",
     affiliateUrl: "https://www.jumia.com.eg/max-plast-carbon-water-bottle-650ml-bpa-free-sports-water-bottle-leakproof-portable-drinking-bottle-for-gym-travel-daily-use-134203805.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-doodzy-cat-litter-10l",
@@ -439,7 +439,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/02/1929431/1.jpg?5527=",
     affiliateUrl: "https://www.jumia.com.eg/doodzy-cat-food-cat-litter-baby-powder-smell-economic-10-liter-134929120.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-guardian-cat-food-1kg",
@@ -455,7 +455,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/40/4900531/1.jpg?2208=",
     affiliateUrl: "https://www.jumia.com.eg/guardian-cats-dry-food-for-adults-1kg-135009404.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-white-pet-wipes-54",
@@ -471,7 +471,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/36/840273/1.jpg?1497=",
     affiliateUrl: "https://www.jumia.com.eg/white-pets-wipes-54-wipes-37204863.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-innovation-car-holder",
@@ -487,7 +487,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/94/9254531/1.jpg?0602=",
     affiliateUrl: "https://www.jumia.com.eg/innovation-cz-3462-car-phone-holder-with-strong-suction-cup-adjustable-arm-360-rotation-secure-anti-slip-grip-black-135452949.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-universal-mini-electronics-travel-case",
@@ -503,7 +503,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/46/4241431/1.jpg?1889=",
     affiliateUrl: "https://www.jumia.com.eg/generic-universal-mini-electronics-travel-case-lightweight-storage-pouch-for-cords-power-banks-batteries-and-accessories-134142464.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   },
   {
     id: "jumia-silicone-bottle-cleaning-brush",
@@ -519,7 +519,7 @@ const sourceProducts = [
     imageUrl: "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/50/4031031/1.jpg?5351=",
     affiliateUrl: "https://www.jumia.com.eg/generic-taha-offer-silicone-bottle-and-feeding-bottle-cleaning-brush-1-piece-130130405.html",
     linkType: "direct",
-    status: "active"
+    status: "inactive"
   }
 
 ];
