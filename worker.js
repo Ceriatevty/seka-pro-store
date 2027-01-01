@@ -291,8 +291,10 @@ export default {
    try{
     await ensureOwnTables(env.DB);
     const b=await req.json().catch(()=>({})), id=clean(b.id,80), name=clean(b.name,120), category=clean(b.category,40), description=clean(b.description,1200), imageUrl=clean(b.imageUrl,1000), price=Number(b.price), cost=Number(b.cost||0), stock=Number(b.stock), source=b.source, active=b.active!==false;
-    let image;try{image=new URL(imageUrl)}catch{image=null}
-    if(!name||!category||description.length<10||!image||image.protocol!=="https:"||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0||!Number.isInteger(stock)||stock<0||!["own","supplier"].includes(source)) return reply({error:"راجع الاسم والقسم والوصف والسعر والتكلفة والمخزون ورابط صورة HTTPS."},400);
+    const localImage=/^\/api\/own-product-image\?id=[0-9a-f-]{36}$/i.test(imageUrl);
+    let image=null;try{image=new URL(imageUrl)}catch{}
+    const validImage=localImage||!!(image&&image.protocol==="https:"&&image.username===""&&image.password==="");
+    if(!name||!category||description.length<10||!validImage||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0||!Number.isInteger(stock)||stock<0||!["own","supplier"].includes(source)) return reply({error:"راجع الاسم والقسم والوصف والسعر والتكلفة والمخزون ورابط صورة صالح."},400);
     if(id){
      const result=await env.DB.prepare("UPDATE own_products SET name=?,category=?,description=?,price=?,cost=?,image_url=?,source=?,stock=?,active=?,updated_at=datetime('now') WHERE id=?").bind(name,category,description,price,cost,imageUrl,source,stock,active?1:0,id).run();
      if(!result.meta?.changes) return reply({error:"المنتج غير موجود."},404);
