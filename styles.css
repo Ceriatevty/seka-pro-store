@@ -250,3 +250,46 @@ footer p,.demo-note,.footer-links{color:#777b86}
 :root{--green:#111b2e;--green2:#c8a45d;--cream:#fbf8f2;--ink:#202633;--muted:#7c8290;--line:#e8e1d5}
 .brand{color:#c8a45d}.brand-logo{display:block;width:clamp(142px,16vw,190px);height:54px;object-fit:contain}.brand-mark{background:#111b2e;color:#c8a45d;border:1px solid #c8a45d}.announcement{background:#111b2e;color:#f5e7c4}.cart-button,.primary-button,.outbound-button{background:#111b2e;border:1px solid #c8a45d;color:#f7e7c0}.cart-button:hover,.primary-button:hover,.outbound-button:hover{background:#26334b}.hero h1,.section-heading h2{color:#111b2e}.hero h1 em,.section-heading h2 em,.eyebrow{color:#b38a42}.hero-art{background:radial-gradient(ellipse,#e9dfcd,#fbf8f2 75%)}.art-orbit{border-color:#d8c49a}.card-back{background:#d9c59b;color:#111b2e}.card-front{background:#111b2e}.benefits{background:#fbf8f2}.benefits span{color:#b38a42}.filter.active,.filter:hover{background:#111b2e;border-color:#c8a45d}.product-photo-placeholder{background:linear-gradient(135deg,#fbf8f2,#e9e1d2);color:#111b2e}.closing-banner{background:#111b2e;border:1px solid #c8a45d}.light-button{background:#c8a45d;color:#111b2e}.digital-art{background:linear-gradient(135deg,#111b2e,#29364e);color:#f4dfad}
 @media(max-width:760px){.brand-logo{width:145px;height:46px}}
+
+
+/* SEKA PRO premium global-catalog visual layer */
+:root{--green:#32106f;--green2:#5a20a5;--cream:#faf7ff;--ink:#20113d;--muted:#756987;--line:#e9e0f4}
+body{background:#fff;color:var(--ink)}
+.announcement{background:linear-gradient(90deg,#21064f,#4b1590);color:#fff}
+.site-header{background:rgba(255,255,255,.96);border-color:#eee5f8}
+.brand{color:#32106f}
+.cart-button,.primary-button,.outbound-button{background:#32106f;border:1px solid #e5bd18;color:#fff}
+.cart-button:hover,.primary-button:hover,.outbound-button:hover{background:#4b1590}
+.hero{max-width:1280px;min-height:500px;padding-block:76px}
+.hero h1,.section-heading h2{color:#2a1054}
+.hero h1 em,.section-heading h2 em,.eyebrow{color:#d4a900}
+.hero-art{border:1px solid #eadcf7;border-radius:30px;background:radial-gradient(ellipse at 50% 45%,#f1e4ff 0,#faf6ff 48%,#fff 78%);box-shadow:inset 0 0 55px #7a37bd12}
+.art-orbit{border-color:#d8c2ef}
+.card-back{background:#e9dcfa;color:#32106f}
+.card-front{background:linear-gradient(145deg,#32106f,#5c20a3)}
+.benefits{background:#fbf8ff}
+.benefits span{color:#d0a500}
+.filter.active,.filter:hover{background:#32106f;border-color:#32106f;color:#fff}
+.product-photo-placeholder{background:linear-gradient(135deg,#faf6ff,#eadcf8);color:#32106f}
+.closing-banner{background:linear-gradient(120deg,#25065a,#501394);border:1px solid #e3bd24}
+.light-button{background:#ffd51c;color:#2a1054}
+.world-departments{max-width:1240px;margin:36px auto 28px;padding:52px 24px 38px}
+.world-heading{text-align:center;max-width:720px;margin:0 auto 27px}
+.world-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#a17a00}
+.world-heading h2{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:9px 0;color:#2b1054}
+.world-heading h2 em{font-style:normal;color:#b58b00}
+.world-heading p{font-size:12px;line-height:2;color:#786c89;margin:0}
+.department-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.department-tile{min-height:158px;padding:17px 15px;border:1px solid #eee5f6;border-radius:18px;background:linear-gradient(145deg,#fff,#fbf8ff);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 24px #35105d09;transition:transform .2s,box-shadow .2s,border-color .2s}
+.department-tile:hover{transform:translateY(-4px);border-color:#d5c0ef;box-shadow:0 15px 30px #35105d14}
+.department-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f0e5ff;color:#4c168b;font-size:22px;margin-bottom:12px}
+.department-tile b{font-size:13px;color:#2e1455}
+.department-tile small{font-size:10px;color:#81768e;margin-top:5px;line-height:1.7}
+.department-tile i{font-style:normal;color:#997600;font-size:10px;font-weight:900;margin-top:auto;padding-top:10px}
+.tile-beauty .department-icon,.tile-style .department-icon{background:#fff0f6;color:#b13e78}
+.tile-home .department-icon,.tile-pets .department-icon{background:#f1f8e9;color:#56752c}
+.tile-auto .department-icon,.tile-tech .department-icon{background:#eaf2ff;color:#315a9c}
+.tile-kids .department-icon,.tile-office .department-icon{background:#fff6dc;color:#9b7000}
+.department-disclaimer{font-size:10px;line-height:1.8;color:#8a8095;text-align:center;margin:17px 0 0}
+@media(max-width:950px){.department-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.world-departments{padding:35px 15px 24px;margin-top:15px}.department-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.department-tile{min-height:150px;padding:13px}.department-tile b{font-size:12px}.hero{padding-top:40px}.world-heading p{font-size:11px}}
