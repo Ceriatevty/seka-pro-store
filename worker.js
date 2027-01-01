@@ -328,12 +328,16 @@ export default {
    const order=await env.DB.prepare("SELECT * FROM own_orders WHERE id=?").bind(id).first();
    if(!order) return reply({error:"الطلب غير موجود."},404);
    if(order.order_status==="cancelled"&&status!=="cancelled") return reply({error:"لا يمكن إعادة تفعيل طلب ملغي؛ أنشئ طلبًا جديدًا حتى يُحجز المخزون بصورة صحيحة."},409);
+   if(order.order_status==="delivered"&&status!=="delivered") return reply({error:"الطلب تم تسليمه بالفعل ولا يمكن تغيير مساره من هذه الشاشة."},409);
+   if(status==="delivered"&&paymentStatus!=="paid") return reply({error:"لا تسجل الطلب تم تسليمه قبل تأكيد تحصيل المبلغ فعليًا."},409);
    if(order.payment_method==="wallet"&&status!=="cancelled"&&paymentStatus!=="paid"&&["confirmed","preparing","shipped","delivered"].includes(status)) return reply({error:"لا تعتمد تجهيز أو شحن طلب المحفظة قبل التحقق من وصول التحويل فعليًا."},409);
-   if(status==="cancelled"&&order.order_status!=="cancelled"){
+   if(status==="cancelled"&&order.payment_status==="paid") return reply({error:"هذا الطلب مدفوع. راجع إجراء رد المبلغ أولًا قبل إلغائه."},409);
+   const changed=await env.DB.prepare("UPDATE own_orders SET order_status=?,payment_status=?,updated_at=datetime('now') WHERE id=? AND order_status!='cancelled'").bind(status,paymentStatus,id).run();
+   if(!changed.meta?.changes) return reply({error:"تم تحديث الطلب بالفعل؛ أعد تحميل اللوحة."},409);
+   if(status==="cancelled"){
     const p=await env.DB.prepare("SELECT source FROM own_products WHERE id=?").bind(order.product_id).first();
     if(p?.source==="own") await env.DB.prepare("UPDATE own_products SET stock=stock+?,updated_at=datetime('now') WHERE id=?").bind(order.quantity,order.product_id).run();
    }
-   await env.DB.prepare("UPDATE own_orders SET order_status=?,payment_status=?,updated_at=datetime('now') WHERE id=?").bind(status,paymentStatus,id).run();
    return reply({ok:true});
   }
   if(url.pathname.startsWith("/api/")) return reply({error:"غير موجود."},404);
