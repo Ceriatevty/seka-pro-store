@@ -324,7 +324,7 @@ export default {
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
    await ensureOwnTables(env.DB);
    const b=await req.json().catch(()=>({})), id=clean(b.id,80), status=b.status, paymentStatus=b.paymentStatus;
-   if(!id||!["confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)) return reply({error:"حالة الطلب أو الدفع غير صحيحة."},400);
+   if(!id||!["new","confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)) return reply({error:"حالة الطلب أو الدفع غير صحيحة."},400);
    const order=await env.DB.prepare("SELECT * FROM own_orders WHERE id=?").bind(id).first();
    if(!order) return reply({error:"الطلب غير موجود."},404);
    if(order.order_status==="cancelled"&&status!=="cancelled") return reply({error:"لا يمكن إعادة تفعيل طلب ملغي؛ أنشئ طلبًا جديدًا حتى يُحجز المخزون بصورة صحيحة."},409);
