@@ -208,6 +208,42 @@ export default {
    return reply({ok:true});
   }
 
+  // Product images are stored as bounded image blobs in D1 for the starter deployment.
+  async function ensureOwnImageTables(db){
+   await db.prepare("CREATE TABLE IF NOT EXISTS own_product_images (id TEXT PRIMARY KEY, content_type TEXT NOT NULL, image_data BLOB NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+  }
+  if(url.pathname==="/api/admin/own-product-image" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    const form=await req.formData(), file=form.get("image");
+    if(!file||typeof file.arrayBuffer!=="function") return reply({error:"اختر صورة أولًا."},400);
+    const allowed=["image/jpeg","image/png","image/webp"];
+    if(!allowed.includes(file.type)) return reply({error:"الصيغ المدعومة: JPG وPNG وWebP."},415);
+    if(file.size<1||file.size>900000) return reply({error:"حجم الصورة بعد الضغط يجب ألا يتجاوز 900 كيلوبايت."},413);
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    const isJpeg=bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff;
+    const isPng=bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4e&&bytes[3]===0x47;
+    const isWebp=String.fromCharCode(...bytes.slice(0,4))==="RIFF"&&String.fromCharCode(...bytes.slice(8,12))==="WEBP";
+    if(!(isJpeg||isPng||isWebp)) return reply({error:"محتوى الملف لا يطابق صيغة صورة مدعومة."},415);
+    await ensureOwnImageTables(env.DB);
+    const id=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO own_product_images (id,content_type,image_data) VALUES (?,?,?)").bind(id,file.type,bytes).run();
+    return reply({ok:true,imageUrl:"/api/own-product-image?id="+encodeURIComponent(id)},201);
+   }catch(e){return reply({error:"تعذر رفع الصورة إلى التخزين."},500);}
+  }
+  if(url.pathname==="/api/own-product-image" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   const id=clean(url.searchParams.get("id"),80);
+   if(!id) return reply({error:"الصورة غير موجودة."},400);
+   try{
+    await ensureOwnImageTables(env.DB);
+    const row=await env.DB.prepare("SELECT content_type,image_data FROM own_product_images WHERE id=?").bind(id).first();
+    if(!row) return reply({error:"الصورة غير موجودة."},404);
+    return new Response(row.image_data,{headers:{...cors,"content-type":row.content_type,"x-content-type-options":"nosniff","cache-control":"public, max-age=31536000, immutable"}});
+   }catch(e){return reply({error:"تعذر تحميل الصورة."},500);}
+  }
+
   // SEKA-owned physical products: separate from affiliate and seller Marketplace.
   async function ensureOwnTables(db){
    await db.prepare("CREATE TABLE IF NOT EXISTS own_products (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, cost REAL NOT NULL DEFAULT 0, image_url TEXT NOT NULL, source TEXT NOT NULL, stock INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
