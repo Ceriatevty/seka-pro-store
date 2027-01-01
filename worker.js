@@ -223,6 +223,7 @@ export default {
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
    try{
     await ensureOwnTables(env.DB);
+    let reservedProductId=null,reservedQty=0;
     const b=await req.json().catch(()=>({})), productId=clean(b.productId,80), qty=Number(b.quantity), name=clean(b.name,100), phone=clean(b.phone,30), city=clean(b.city,80), address=clean(b.address,300), method=b.paymentMethod, notes=clean(b.notes,500);
     if(!productId||!Number.isInteger(qty)||qty<1||qty>20||!name||!/^[-+0-9() ]{8,30}$/.test(phone)||!city||!address||!["cod","wallet"].includes(method)) return reply({error:"راجع بيانات العميل والكمية وطريقة الدفع."},400);
     const p=await env.DB.prepare("SELECT id,name,price,source,stock,active FROM own_products WHERE id=? AND active=1").bind(productId).first();
@@ -230,11 +231,16 @@ export default {
     if(p.source==="own"){
      const upd=await env.DB.prepare("UPDATE own_products SET stock=stock-?,updated_at=datetime('now') WHERE id=? AND active=1 AND stock>=?").bind(qty,productId,qty).run();
      if(!upd.meta?.changes) return reply({error:"الكمية المطلوبة غير متاحة في المخزون."},409);
+     reservedProductId=productId;reservedQty=qty;
     }
     const id=crypto.randomUUID(), total=Number((p.price*qty).toFixed(2));
     await env.DB.prepare("INSERT INTO own_orders (id,product_id,product_name,quantity,unit_price,total,customer_name,customer_phone,city,address,payment_method,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,p.id,p.name,qty,p.price,total,name,phone,city,address,method,notes).run();
+    reservedProductId=null;reservedQty=0;
     return reply({ok:true,orderId:id,total,message:method==="wallet"?"تم تسجيل الطلب. حوّل المبلغ إلى محفظة SEKA وانتظر تأكيد الإدارة قبل التجهيز.":"تم تسجيل طلبك بنجاح. سيتواصل فريق SEKA لتأكيد التوافر والتوصيل والدفع عند الاستلام."},201);
-   }catch(e){return reply({error:"تعذر تسجيل الطلب. حاول مرة أخرى."},500);}
+   }catch(e){
+    if(reservedProductId&&reservedQty){try{await env.DB.prepare("UPDATE own_products SET stock=stock+?,updated_at=datetime('now') WHERE id=?").bind(reservedQty,reservedProductId).run();}catch{}}
+    return reply({error:"تعذر تسجيل الطلب. حاول مرة أخرى."},500);
+   }}
   }
   if(url.pathname==="/api/admin/own-products" && req.method==="GET"){
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
@@ -276,6 +282,7 @@ export default {
    if(!id||!["confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)) return reply({error:"حالة الطلب أو الدفع غير صحيحة."},400);
    const order=await env.DB.prepare("SELECT * FROM own_orders WHERE id=?").bind(id).first();
    if(!order) return reply({error:"الطلب غير موجود."},404);
+   if(order.order_status==="cancelled"&&status!=="cancelled") return reply({error:"لا يمكن إعادة تفعيل طلب ملغي؛ أنشئ طلبًا جديدًا حتى يُحجز المخزون بصورة صحيحة."},409);
    if(order.payment_method==="wallet"&&status!=="cancelled"&&paymentStatus!=="paid"&&["confirmed","preparing","shipped","delivered"].includes(status)) return reply({error:"لا تعتمد تجهيز أو شحن طلب المحفظة قبل التحقق من وصول التحويل فعليًا."},409);
    if(status==="cancelled"&&order.order_status!=="cancelled"){
     const p=await env.DB.prepare("SELECT source FROM own_products WHERE id=?").bind(order.product_id).first();
