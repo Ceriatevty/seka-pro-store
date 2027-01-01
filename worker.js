@@ -241,8 +241,11 @@ export default {
     const row=await env.DB.prepare("SELECT content_type,image_data FROM own_product_images WHERE id=?").bind(id).first();
     if(!row) return reply({error:"الصورة غير موجودة."},404);
     const stored=row.image_data;
-    const imageBytes=stored instanceof ArrayBuffer?new Uint8Array(stored):ArrayBuffer.isView(stored)?new Uint8Array(stored.buffer,stored.byteOffset,stored.byteLength):typeof stored==="string"?Uint8Array.from(atob(stored),c=>c.charCodeAt(0)):null;
-    if(!imageBytes||imageBytes.byteLength<1) return reply({error:"ملف الصورة المخزن فارغ أو غير صالح."},500);
+    const imageBytes=stored instanceof ArrayBuffer?new Uint8Array(stored):ArrayBuffer.isView(stored)?new Uint8Array(stored.buffer,stored.byteOffset,stored.byteLength):typeof stored==="string"?Uint8Array.from(atob(stored),c=>c.charCodeAt(0)):stored&&typeof stored==="object"&&Array.isArray(stored.data)?Uint8Array.from(stored.data):null;
+    if(!imageBytes||imageBytes.byteLength<1){
+     const meta=await env.DB.prepare("SELECT typeof(image_data) AS storage_type, length(image_data) AS stored_length FROM own_product_images WHERE id=?").bind(id).first();
+     return reply({error:"تعذر قراءة بايتات الصورة المخزنة.",diagnostic:{js_type:typeof stored,constructor:stored?.constructor?.name||null,keys:stored&&typeof stored==="object"?Object.keys(stored).slice(0,8):[],storage_type:meta?.storage_type||null,stored_length:meta?.stored_length??null,content_type:row.content_type||null}},500);
+    }
     const type=["image/jpeg","image/png","image/webp"].includes(row.content_type)?row.content_type:"application/octet-stream";
     return new Response(imageBytes,{status:200,headers:{...cors,"content-type":type,"content-length":String(imageBytes.byteLength),"x-content-type-options":"nosniff","cache-control":"public, max-age=3600"}});
    }catch(e){return reply({error:"تعذر تحميل الصورة."},500);}
