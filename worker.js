@@ -254,7 +254,11 @@ export default {
   // SEKA-owned physical products: separate from affiliate and seller Marketplace.
   async function ensureOwnTables(db){
    await db.prepare("CREATE TABLE IF NOT EXISTS own_products (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, cost REAL NOT NULL DEFAULT 0, image_url TEXT NOT NULL, source TEXT NOT NULL, stock INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
-   await db.prepare("CREATE TABLE IF NOT EXISTS own_orders (id TEXT PRIMARY KEY, product_id TEXT NOT NULL, product_name TEXT NOT NULL, quantity INTEGER NOT NULL, unit_price REAL NOT NULL, total REAL NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, city TEXT NOT NULL, address TEXT NOT NULL, payment_method TEXT NOT NULL, payment_status TEXT NOT NULL DEFAULT 'unpaid', order_status TEXT NOT NULL DEFAULT 'new', notes TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+   await db.prepare("CREATE TABLE IF NOT EXISTS own_orders (id TEXT PRIMARY KEY, product_id TEXT NOT NULL, product_name TEXT NOT NULL, quantity INTEGER NOT NULL, unit_price REAL NOT NULL, total REAL NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, city TEXT NOT NULL, address TEXT NOT NULL, payment_method TEXT NOT NULL, payment_status TEXT NOT NULL DEFAULT 'unpaid', order_status TEXT NOT NULL DEFAULT 'new', notes TEXT, shipping_fee REAL NOT NULL DEFAULT 0, delivery_reference TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+   const cols=await db.prepare("PRAGMA table_info(own_orders)").all();
+   const names=new Set((cols.results||[]).map(c=>c.name));
+   if(!names.has("shipping_fee")) await db.prepare("ALTER TABLE own_orders ADD COLUMN shipping_fee REAL NOT NULL DEFAULT 0").run();
+   if(!names.has("delivery_reference")) await db.prepare("ALTER TABLE own_orders ADD COLUMN delivery_reference TEXT").run();
   }
   if(url.pathname==="/api/own-products" && req.method==="GET"){
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
@@ -323,8 +327,8 @@ export default {
    if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
    if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
    await ensureOwnTables(env.DB);
-   const b=await req.json().catch(()=>({})), id=clean(b.id,80), status=b.status, paymentStatus=b.paymentStatus;
-   if(!id||!["new","confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)) return reply({error:"حالة الطلب أو الدفع غير صحيحة."},400);
+   const b=await req.json().catch(()=>({})), id=clean(b.id,80), status=b.status, paymentStatus=b.paymentStatus, shippingFee=Number(b.shippingFee??0), deliveryReference=clean(b.deliveryReference,120);
+   if(!id||!["new","confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)||!Number.isFinite(shippingFee)||shippingFee<0||shippingFee>100000) return reply({error:"راجع حالة الطلب والدفع وتكلفة الشحن."},400);
    const order=await env.DB.prepare("SELECT * FROM own_orders WHERE id=?").bind(id).first();
    if(!order) return reply({error:"الطلب غير موجود."},404);
    if(order.order_status==="cancelled"&&status!=="cancelled") return reply({error:"لا يمكن إعادة تفعيل طلب ملغي؛ أنشئ طلبًا جديدًا حتى يُحجز المخزون بصورة صحيحة."},409);
@@ -332,7 +336,7 @@ export default {
    if(status==="delivered"&&paymentStatus!=="paid") return reply({error:"لا تسجل الطلب تم تسليمه قبل تأكيد تحصيل المبلغ فعليًا."},409);
    if(order.payment_method==="wallet"&&status!=="cancelled"&&paymentStatus!=="paid"&&["confirmed","preparing","shipped","delivered"].includes(status)) return reply({error:"لا تعتمد تجهيز أو شحن طلب المحفظة قبل التحقق من وصول التحويل فعليًا."},409);
    if(status==="cancelled"&&order.payment_status==="paid") return reply({error:"هذا الطلب مدفوع. راجع إجراء رد المبلغ أولًا قبل إلغائه."},409);
-   const changed=await env.DB.prepare("UPDATE own_orders SET order_status=?,payment_status=?,updated_at=datetime('now') WHERE id=? AND order_status!='cancelled'").bind(status,paymentStatus,id).run();
+   const changed=await env.DB.prepare("UPDATE own_orders SET order_status=?,payment_status=?,shipping_fee=?,delivery_reference=?,updated_at=datetime('now') WHERE id=? AND order_status!='cancelled'").bind(status,paymentStatus,shippingFee,deliveryReference||null,id).run();
    if(!changed.meta?.changes) return reply({error:"تم تحديث الطلب بالفعل؛ أعد تحميل اللوحة."},409);
    if(status==="cancelled"){
     const p=await env.DB.prepare("SELECT source FROM own_products WHERE id=?").bind(order.product_id).first();
