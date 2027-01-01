@@ -8,3 +8,5 @@ package-lock.json
 worker.js
 migrations/
 PAYMENTS-SETUP.md
+catalog-draft-eg.json
+CATALOG-REVIEW-EG.md
