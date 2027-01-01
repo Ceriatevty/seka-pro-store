@@ -207,6 +207,83 @@ export default {
    if(!result.meta?.changes) return reply({error:"الطلب غير موجود أو تمت مراجعته."},409);
    return reply({ok:true});
   }
+
+  // SEKA-owned physical products: separate from affiliate and seller Marketplace.
+  async function ensureOwnTables(db){
+   await db.prepare("CREATE TABLE IF NOT EXISTS own_products (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, price REAL NOT NULL, cost REAL NOT NULL DEFAULT 0, image_url TEXT NOT NULL, source TEXT NOT NULL, stock INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+   await db.prepare("CREATE TABLE IF NOT EXISTS own_orders (id TEXT PRIMARY KEY, product_id TEXT NOT NULL, product_name TEXT NOT NULL, quantity INTEGER NOT NULL, unit_price REAL NOT NULL, total REAL NOT NULL, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, city TEXT NOT NULL, address TEXT NOT NULL, payment_method TEXT NOT NULL, payment_status TEXT NOT NULL DEFAULT 'unpaid', order_status TEXT NOT NULL DEFAULT 'new', notes TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+  }
+  if(url.pathname==="/api/own-products" && req.method==="GET"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await ensureOwnTables(env.DB);
+   const rows=await env.DB.prepare("SELECT id,name,category,description,price,image_url,source,stock FROM own_products WHERE active=1 AND (source='supplier' OR stock>0) ORDER BY created_at DESC LIMIT 200").all();
+   return reply({products:rows.results||[]});
+  }
+  if(url.pathname==="/api/own-orders" && req.method==="POST"){
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    await ensureOwnTables(env.DB);
+    const b=await req.json().catch(()=>({})), productId=clean(b.productId,80), qty=Number(b.quantity), name=clean(b.name,100), phone=clean(b.phone,30), city=clean(b.city,80), address=clean(b.address,300), method=b.paymentMethod, notes=clean(b.notes,500);
+    if(!productId||!Number.isInteger(qty)||qty<1||qty>20||!name||!/^[-+0-9() ]{8,30}$/.test(phone)||!city||!address||!["cod","wallet"].includes(method)) return reply({error:"راجع بيانات العميل والكمية وطريقة الدفع."},400);
+    const p=await env.DB.prepare("SELECT id,name,price,source,stock,active FROM own_products WHERE id=? AND active=1").bind(productId).first();
+    if(!p) return reply({error:"المنتج غير متاح حاليًا."},404);
+    if(p.source==="own"){
+     const upd=await env.DB.prepare("UPDATE own_products SET stock=stock-?,updated_at=datetime('now') WHERE id=? AND active=1 AND stock>=?").bind(qty,productId,qty).run();
+     if(!upd.meta?.changes) return reply({error:"الكمية المطلوبة غير متاحة في المخزون."},409);
+    }
+    const id=crypto.randomUUID(), total=Number((p.price*qty).toFixed(2));
+    await env.DB.prepare("INSERT INTO own_orders (id,product_id,product_name,quantity,unit_price,total,customer_name,customer_phone,city,address,payment_method,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,p.id,p.name,qty,p.price,total,name,phone,city,address,method,notes).run();
+    return reply({ok:true,orderId:id,total,message:method==="wallet"?"تم تسجيل الطلب. حوّل المبلغ إلى محفظة SEKA وانتظر تأكيد الإدارة قبل التجهيز.":"تم تسجيل طلبك بنجاح. سيتواصل فريق SEKA لتأكيد التوافر والتوصيل والدفع عند الاستلام."},201);
+   }catch(e){return reply({error:"تعذر تسجيل الطلب. حاول مرة أخرى."},500);}
+  }
+  if(url.pathname==="/api/admin/own-products" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await ensureOwnTables(env.DB);
+   const rows=await env.DB.prepare("SELECT * FROM own_products ORDER BY created_at DESC LIMIT 300").all();
+   return reply({products:rows.results||[]});
+  }
+  if(url.pathname==="/api/admin/own-products" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   try{
+    await ensureOwnTables(env.DB);
+    const b=await req.json().catch(()=>({})), id=clean(b.id,80), name=clean(b.name,120), category=clean(b.category,40), description=clean(b.description,1200), imageUrl=clean(b.imageUrl,1000), price=Number(b.price), cost=Number(b.cost||0), stock=Number(b.stock), source=b.source, active=b.active!==false;
+    let image;try{image=new URL(imageUrl)}catch{image=null}
+    if(!name||!category||description.length<10||!image||image.protocol!=="https:"||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0||!Number.isInteger(stock)||stock<0||!["own","supplier"].includes(source)) return reply({error:"راجع الاسم والقسم والوصف والسعر والتكلفة والمخزون ورابط صورة HTTPS."},400);
+    if(id){
+     const result=await env.DB.prepare("UPDATE own_products SET name=?,category=?,description=?,price=?,cost=?,image_url=?,source=?,stock=?,active=?,updated_at=datetime('now') WHERE id=?").bind(name,category,description,price,cost,imageUrl,source,stock,active?1:0,id).run();
+     if(!result.meta?.changes) return reply({error:"المنتج غير موجود."},404);
+     return reply({ok:true,id});
+    }
+    const newId=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO own_products (id,name,category,description,price,cost,image_url,source,stock,active) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(newId,name,category,description,price,cost,imageUrl,source,stock,active?1:0).run();
+    return reply({ok:true,id:newId},201);
+   }catch(e){return reply({error:"تعذر حفظ المنتج."},500);}
+  }
+  if(url.pathname==="/api/admin/own-orders" && req.method==="GET"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await ensureOwnTables(env.DB);
+   const rows=await env.DB.prepare("SELECT * FROM own_orders ORDER BY created_at DESC LIMIT 300").all();
+   return reply({orders:rows.results||[]});
+  }
+  if(url.pathname==="/api/admin/own-orders/status" && req.method==="POST"){
+   if(!authorized(req,env)) return reply({error:"غير مصرح."},401);
+   if(!env.DB) return reply({error:"قاعدة البيانات غير متاحة."},503);
+   await ensureOwnTables(env.DB);
+   const b=await req.json().catch(()=>({})), id=clean(b.id,80), status=b.status, paymentStatus=b.paymentStatus;
+   if(!id||!["confirmed","preparing","shipped","delivered","cancelled"].includes(status)||!["unpaid","paid"].includes(paymentStatus)) return reply({error:"حالة الطلب أو الدفع غير صحيحة."},400);
+   const order=await env.DB.prepare("SELECT * FROM own_orders WHERE id=?").bind(id).first();
+   if(!order) return reply({error:"الطلب غير موجود."},404);
+   if(order.payment_method==="wallet"&&status!=="cancelled"&&paymentStatus!=="paid"&&["confirmed","preparing","shipped","delivered"].includes(status)) return reply({error:"لا تعتمد تجهيز أو شحن طلب المحفظة قبل التحقق من وصول التحويل فعليًا."},409);
+   if(status==="cancelled"&&order.order_status!=="cancelled"){
+    const p=await env.DB.prepare("SELECT source FROM own_products WHERE id=?").bind(order.product_id).first();
+    if(p?.source==="own") await env.DB.prepare("UPDATE own_products SET stock=stock+?,updated_at=datetime('now') WHERE id=?").bind(order.quantity,order.product_id).run();
+   }
+   await env.DB.prepare("UPDATE own_orders SET order_status=?,payment_status=?,updated_at=datetime('now') WHERE id=?").bind(status,paymentStatus,id).run();
+   return reply({ok:true});
+  }
   if(url.pathname.startsWith("/api/")) return reply({error:"غير موجود."},404);
   return env.ASSETS.fetch(req);
  }
