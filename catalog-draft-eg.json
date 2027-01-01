@@ -1,9 +1,9 @@
 {
   "market": "EG",
   "currency": "EGP",
-  "capturedAt": "2026-12-29",
+  "capturedAt": "2027-01-01",
   "status": "internal-draft-not-public",
-  "note": "Prices and availability are snapshots only. Do not publish until the exact product-level Noon affiliate URL and a verified product image are added.",
+  "note": "Internal shortlist only. Do not publish until product-level affiliate link is generated in SEKA's Noon partner dashboard, the correct product image is checked, and seller/stock/price are rechecked immediately before activation.",
   "products": [
     {
       "id": "noon-eg-anker-powerport-iii-20w",
@@ -11,7 +11,7 @@
       "brand": "Anker",
       "category": "tech",
       "retailer": "Noon Egypt",
-      "observedPrice": 320.10,
+      "observedPrice": 320.1,
       "rating": 4.5,
       "reviewCount": 4975,
       "productUrl": "https://www.noon.com/egypt-en/powerport-iii-20w-cube-usb-c-adapter-white/N53355498A/p/?o=f8d6a2e251646fab",
@@ -79,6 +79,66 @@
       "imageUrl": "",
       "status": "pending_product_affiliate_link_and_image",
       "editorialNote": "Bestseller signal in Surveillance Cameras; listing currently shows upgraded TC70-2MP style option—verify selected model."
+    },
+    {
+      "id": "noon-eg-vileda-turbo-smart-mop",
+      "name": "Vileda Turbo Smart Spin Mop & Bucket Set",
+      "brand": "Vileda",
+      "category": "home",
+      "retailer": "Noon Egypt Official Store",
+      "observedPrice": 1799,
+      "rating": 4.5,
+      "reviewCount": 948,
+      "productUrl": "https://www.noon.com/egypt-en/vileda-turbo-smart-floor-mop-bucket-set-with-foot-pedal-activated-spinning-wringer-3-piece-handle-123-cm-floor-mop-with-spinning-wringer-microfibre-mop-head-deep-cleaning-with-less-effort-grey-red/N43634556A/p/",
+      "affiliateUrl": "",
+      "imageUrl": "",
+      "status": "pending_product_affiliate_link_and_image",
+      "editorialNote": "Strong candidate: official store, #1 in Mop & Bucket Sets, 4.5/5 from 948 ratings at research time. Recheck current price/stock and generate exact affiliate link."
+    },
+    {
+      "id": "noon-eg-max-plast-max-aqua-900ml",
+      "name": "Max Plast Max Aqua Water Bottle 900ml",
+      "brand": "Max Plast",
+      "category": "sports",
+      "retailer": "Noon Egypt",
+      "observedPrice": 69,
+      "rating": 4.7,
+      "reviewCount": 80,
+      "productUrl": "https://www.noon.com/egypt-ar/max-plast-max-aqua-water-bottle-900ml/Z9A8D1F0C2ADDC102D7F4Z/p/",
+      "affiliateUrl": "",
+      "imageUrl": "",
+      "status": "pending_product_affiliate_link_and_image",
+      "editorialNote": "Low-ticket bestseller candidate: #3 in Water Bottles, 4.7/5 from 80 ratings. Seller showed 69% positive feedback in snapshot; inspect seller and current stock before approval."
+    },
+    {
+      "id": "noon-eg-sokany-sk866-lint-remover",
+      "name": "Sokany SK-866 Rechargeable Lint Remover",
+      "brand": "Sokany",
+      "category": "home",
+      "retailer": "Noon Egypt",
+      "observedPrice": 310.4,
+      "rating": 4.3,
+      "reviewCount": 766,
+      "productUrl": "https://www.noon.com/egypt-en/electric-rechargeable-lint-remover-blue-18x11cm/N53126933A/p/",
+      "affiliateUrl": "",
+      "imageUrl": "",
+      "status": "pending_product_affiliate_link_and_image",
+      "editorialNote": "Useful home-care item with 766 ratings and 4.3/5 in the captured listing. Seller feedback was 74% positive; verify exact seller, warranty and availability."
+    },
+    {
+      "id": "noon-eg-kitchenoo-drawer-organizer-8pc",
+      "name": "KITCHENOO 8-Piece Drawer Organizer Set",
+      "brand": "KITCHENOO",
+      "category": "home",
+      "retailer": "Noon Egypt",
+      "observedPrice": 350,
+      "rating": 4.7,
+      "reviewCount": 312,
+      "productUrl": "https://www.noon.com/egypt-en/8-piece-drawer-organizer-set-four-multi-sizes-storage-bins-for-makeup-kitchen-and-office-utensils/Z877A264208DF4831134FZ/p/",
+      "affiliateUrl": "",
+      "imageUrl": "",
+      "status": "pending_product_affiliate_link_and_image",
+      "editorialNote": "Strong rating and #2 category signal, but seller feedback was only 55% positive in the captured page. Hold until seller quality is independently reassessed."
     }
   ]
 }
