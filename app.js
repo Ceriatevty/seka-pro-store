@@ -11,7 +11,7 @@ const sourceProducts = [
     retailer: "نون مصر",
     rating: "4.5",
     description: "شاحن USB‑C سريع 20W بتصميم صغير. كابل الشحن غير مرفق.",
-    price: "363.85",
+    price: "379.00",
     currency: "EGP",
     imageUrl: "https://f.nooncdn.com/p/pnsku/N52598919A/45/_/1751042862/9638be54-e09a-4007-93fd-19746ae1713b.jpg?width=1200",
     affiliateUrl: "https://www.noon.com/egypt-en/powerport-iii-20w-cube-usb-c-adapter-white/N53355498A/p/?o=f8d6a2e251646fab&utm_source=C1000094L&utm_medium=referral",
